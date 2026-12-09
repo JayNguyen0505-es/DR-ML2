@@ -1,0 +1,8 @@
+aptos_labels: ${DR_DATA_ROOT}/APTOS/train.csv
+aptos_images: ${DR_DATA_ROOT}/APTOS/train_images
+eyepacs_labels: ${DR_DATA_ROOT}/EyePACS/trainLabels.csv
+eyepacs_images: ${DR_DATA_ROOT}/EyePACS/train_images
+fgadr_labels: ${DR_DATA_ROOT}/FGADR/Seg-set/DR_Seg_Grading_Label.csv
+fgadr_images: ${DR_DATA_ROOT}/FGADR/Seg-set/Original_Images
+cache: artifacts/cache/600
+output: artifacts/manifests

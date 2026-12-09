@@ -1,0 +1,42 @@
+{
+  "I768single": {
+    "name": "I768single",
+    "key": "existing_I",
+    "checkpoint_sha256": "7e03bb5ce2b76be64b8591d7ea59c8e14ff8cb1627bbd873f982fbedf5eb4181",
+    "size": 768,
+    "policy": "single",
+    "pre": "clahe"
+  },
+  "A600single": {
+    "name": "A600single",
+    "key": "existing_A",
+    "checkpoint_sha256": "47576d33ef68f44e1175a1ef309ac8239b7fe49571e97df6788173976f0359d5",
+    "size": 600,
+    "policy": "single",
+    "pre": "clahe"
+  },
+  "B7512single": {
+    "name": "B7512single",
+    "key": "b7",
+    "checkpoint_sha256": "ab3e00c16812fb840f4ff415966a2cbe11f6814f08c14dc93545734f58f8d49c",
+    "size": 512,
+    "policy": "single",
+    "pre": "clahe"
+  },
+  "DINO518d4": {
+    "name": "DINO518d4",
+    "key": "dinov2",
+    "checkpoint_sha256": "4e9f469a45827e95a6b1da5d1c9a1e7d6d54b477ac2f742c2554dd166f70ff48",
+    "size": 518,
+    "policy": "d4",
+    "pre": "rgb"
+  },
+  "I896single": {
+    "name": "I896single",
+    "key": "existing_I",
+    "checkpoint_sha256": "7e03bb5ce2b76be64b8591d7ea59c8e14ff8cb1627bbd873f982fbedf5eb4181",
+    "size": 896,
+    "policy": "single",
+    "pre": "clahe"
+  }
+}

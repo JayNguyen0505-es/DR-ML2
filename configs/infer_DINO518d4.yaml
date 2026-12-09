@@ -1,0 +1,13 @@
+seed: 42
+device: cpu
+workers: 4
+gpu_budget_bytes: 10000000000
+model: dinov2
+checkpoint: ${DR_WEIGHTS_DIR}/dinov2_packed.pth
+checkpoint_sha256: 4e9f469a45827e95a6b1da5d1c9a1e7d6d54b477ac2f742c2554dd166f70ff48
+size: 518
+policy: d4
+pre: rgb
+historical: false
+manifest: artifacts/manifests/external.csv
+output: artifacts/inference/DINO518d4

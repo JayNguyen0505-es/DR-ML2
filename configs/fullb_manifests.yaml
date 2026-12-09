@@ -1,0 +1,8 @@
+# Licensed local snapshots; no dataset or audit case lists are distributed.
+a_manifest: ${DR_PROJECT_ROOT}/A_multisource/manifest_orig.csv
+source_inventory: ${DR_PROJECT_ROOT}/FIX2/evidence/source_inventory.csv
+confirmed_pairs: ${DR_PROJECT_ROOT}/FIX2/evidence/confirmed_pairs.csv
+ambiguous_pairs: ${DR_PROJECT_ROOT}/FIX2/evidence/ambiguous_pairs.csv
+hashes: ${DR_PROJECT_ROOT}/FIX2/evidence/hashes.npz
+output: artifacts/manifests/fullb
+root_map: {}

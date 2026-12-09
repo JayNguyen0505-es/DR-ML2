@@ -1,0 +1,18 @@
+seed: 42
+device: cpu
+workers: 4
+gpu_budget_bytes: 10000000000
+model: b7
+checkpoint: ${DR_WEIGHTS_DIR}/paper_best.pth
+checkpoint_sha256: cc279e3ec7fccbf7f3ea3ecc1017812f623310e83325c943e9c9c1556869ce6e
+size: 600
+policy: single
+pre: clahe
+historical: true
+cutoffs:
+- 0.5648511867504566
+- 1.4413571627810586
+- 2.375134199624881
+- 3.0423551716376105
+manifest: artifacts/manifests/external.csv
+output: artifacts/inference/Paper

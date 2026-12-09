@@ -1,0 +1,17 @@
+seed: 42
+epochs: 6
+batches: 468
+samples_per_epoch: 3744
+checkpoint_activations: true
+resolution: 600
+batch: 8
+accumulation: 2
+initial_lr: 2.0e-05
+final_lr: 1.0e-06
+weight_decay: 1.0e-05
+device: cpu
+workers: 4
+gpu_budget_bytes: 9663676416
+manifest: artifacts/manifests/manifest.csv
+initial_checkpoint: ${DR_WEIGHTS_DIR}/stage1_best.pth
+output: artifacts/a

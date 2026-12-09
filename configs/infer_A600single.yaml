@@ -1,0 +1,13 @@
+seed: 42
+device: cpu
+workers: 4
+gpu_budget_bytes: 10000000000
+model: b7
+checkpoint: ${DR_WEIGHTS_DIR}/existing_A_packed.pth
+checkpoint_sha256: 47576d33ef68f44e1175a1ef309ac8239b7fe49571e97df6788173976f0359d5
+size: 600
+policy: single
+pre: clahe
+historical: false
+manifest: artifacts/manifests/external.csv
+output: artifacts/inference/A600single

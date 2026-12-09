@@ -1,0 +1,7 @@
+seed: 42
+input: artifacts/source_scores
+output: artifacts/itune
+streams: configs/itune_streams.json
+outer_folds: 3
+inner_folds: 3
+bootstrap_cutoffs: 16
