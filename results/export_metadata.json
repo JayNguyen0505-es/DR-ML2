@@ -1,0 +1,54 @@
+{
+  "policy": "Copy exact numeric cells; paths are portable tokens; case-level data excluded",
+  "sources": [
+    {
+      "source": "ITUNE/external_results.json",
+      "sha256": "44a35b3c8991c40d5d22b350c2bf1c79cd8aa8f6432f3c0c469bd750e7eca73b"
+    },
+    {
+      "source": "FULLB/compact/external_results.json",
+      "sha256": "05d8ee7af3d1625c6c72f79bba819cbde7b2f523c2e33be13853c061b199f556"
+    },
+    {
+      "source": "EXT_primary/results/metrics.json",
+      "sha256": "490744e450fdf4e064dc6a596c829f6d6de88efd83b98fe8f083a001e34407c2"
+    },
+    {
+      "source": "FIX2/corrected_tables/final/grading_metrics.csv",
+      "sha256": "97cc5ee357c94c105430b793017e0222bbd66de0d2ce0074602bbbb1525c8e3f"
+    },
+    {
+      "source": "FIX2/corrected_tables/final/paired_comparisons.csv",
+      "sha256": "7ac87da9d6a573fc809ab709e3fa333045a613cb504483fdd96bd133ee7015c3"
+    },
+    {
+      "source": "ITUNE/LOCK.json",
+      "sha256": "dc294a9a11f60e6263391dfb822bb0424c9b9c7c5e14a66f33427224f1404501"
+    },
+    {
+      "source": "FULLB/compact/SOURCE_LOCK.json",
+      "sha256": "a32a03a836d744066e89215d526297b0ea4fb6c30ef942536caddcef8ef76c1d"
+    },
+    {
+      "source": "FULLB/phaseb/manifests/train.csv",
+      "sha256": "5a06970e42aaf1a5488abd49f87519ba5726cc2ade5583590feba2e7856366f8"
+    },
+    {
+      "source": "FULLB/phaseb/manifests/select.csv",
+      "sha256": "9d06af1936a85ea9c85ec303601b254c0070de0cb1626131d9b6cbf05be53ba5"
+    },
+    {
+      "source": "FULLB/phaseb/manifests/cal.csv",
+      "sha256": "be6b2b6fe2eaae521c0af8e6e6bc5149f720cb93a5476c6fc4ea58e50d675bd8"
+    },
+    {
+      "source": "A_multisource/manifest_orig.csv",
+      "sha256": "cb1d09d5e42369c7e43060e1f840b995d2cecd2e75e093597606cb8ff2aed6c2"
+    },
+    {
+      "source": "I_ms768/manifest.csv",
+      "sha256": "63c4dd1b2ed27ee6f0a86f5fdfb02ed6e293f210023b9c6d668108c7a892e770"
+    }
+  ],
+  "locked_itune_policy_sha256": "dc294a9a11f60e6263391dfb822bb0424c9b9c7c5e14a66f33427224f1404501"
+}

@@ -1,0 +1,16 @@
+# Locked aggregate results
+
+Numeric cells are copied from completed artifacts; no new external inference or selection was run while packaging. `input_provenance.json` binds the original files; only absolute path metadata is replaced by environment-variable tokens. Scripts used for extraction and verification are retained in the parent project's `workers_dgx/ML2REPO/` workstream.
+
+| Files | Original project source | Interpretation |
+| --- | --- | --- |
+| `itune_locked.json`, `itune_metrics.csv`, `itune_confusion.csv`, `itune_paired.csv` | `ITUNE/external_results.json`; report `reports/ITUNE.md` | Primary locked four-member ITUNE policy, old Paper/I comparators and FULLB B7. All published/restricted/exam/companion panels retained;36 unique paired tests. |
+| `b7_members_fullb.json`, `b7_members_metrics.csv`, `b7_members_confusion.csv` | `FULLB/compact/external_results.json`; audit `reports/FULLB_FIN.md` | Only b7/existing_A/existing_I. Compact preprocessing and source-refitted individual cutoffs; do not relabel these as old Paper/A/I pipelines. |
+| `ext_primary_historical.json`, `ext_primary_metrics.csv`, `ext_primary_confusion.csv`, `ext_primary_mcnemar.json`, `operating_points.csv` | `EXT_primary/results/metrics.json`; report `reports/EXT_primary.md` | Historical Paper/A/I panels. DDR3,759/IDRiD103 are pre-restriction results. Messidor image/exam cluster intervals and empirical ROC operating points. |
+| `legacy_corrected_metrics.csv`, `legacy_corrected_paired.csv` | `FIX2/corrected_tables/final/{grading_metrics,paired_comparisons}.csv`; report `reports/FIX2.md` | Only Paper/A/I grading family; confirmed and confirmed+ambiguous restrictions kept distinct, with original adjusted p-values. Do not shrink/recompute their historical Holm family after filtering. |
+
+`configs/itune_locked.json` stores the policy; `configs/b7_members_locked.json` stores the individual FULLB calibration parameters. No new DINOv2 singleton external table or other architecture comparison is published here.
+
+Messidor audited1,534 images/691 complete exams is primary. ITUNE restricted DDR/IDRiD uses3,562/100, not3,759/103. MAPLES published pooled198/test60 (test nested within pooled) is a reference-shift sensitivity; common-restricted pooled197 is separate. Historical mask-proxy and the1,744-eye companion are optional sensitivity tables, not independent validation or additional model selection. Undefined metrics are null; finite bootstrap counts remain visible.
+
+Run `python scripts/check_results.py` to verify aggregate confusion totals, accuracy, QWK and CSV/JSON consistency. It requires no datasets or weights. Published p-values, CIs and test-family metadata are archived facts; a fresh evaluator invocation defines its own explicitly stated family.

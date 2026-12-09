@@ -1,0 +1,601 @@
+panel,model,true_grade,pred_grade,count
+Messidor-2 images,Paper,0,0,915
+Messidor-2 images,Paper,0,1,40
+Messidor-2 images,Paper,0,2,1
+Messidor-2 images,Paper,0,3,0
+Messidor-2 images,Paper,0,4,2
+Messidor-2 images,Paper,1,0,174
+Messidor-2 images,Paper,1,1,37
+Messidor-2 images,Paper,1,2,1
+Messidor-2 images,Paper,1,3,1
+Messidor-2 images,Paper,1,4,1
+Messidor-2 images,Paper,2,0,58
+Messidor-2 images,Paper,2,1,146
+Messidor-2 images,Paper,2,2,64
+Messidor-2 images,Paper,2,3,2
+Messidor-2 images,Paper,2,4,1
+Messidor-2 images,Paper,3,0,1
+Messidor-2 images,Paper,3,1,3
+Messidor-2 images,Paper,3,2,39
+Messidor-2 images,Paper,3,3,12
+Messidor-2 images,Paper,3,4,4
+Messidor-2 images,Paper,4,0,0
+Messidor-2 images,Paper,4,1,2
+Messidor-2 images,Paper,4,2,5
+Messidor-2 images,Paper,4,3,2
+Messidor-2 images,Paper,4,4,23
+Messidor-2 images,A,0,0,860
+Messidor-2 images,A,0,1,82
+Messidor-2 images,A,0,2,16
+Messidor-2 images,A,0,3,0
+Messidor-2 images,A,0,4,0
+Messidor-2 images,A,1,0,114
+Messidor-2 images,A,1,1,87
+Messidor-2 images,A,1,2,11
+Messidor-2 images,A,1,3,2
+Messidor-2 images,A,1,4,0
+Messidor-2 images,A,2,0,21
+Messidor-2 images,A,2,1,90
+Messidor-2 images,A,2,2,157
+Messidor-2 images,A,2,3,3
+Messidor-2 images,A,2,4,0
+Messidor-2 images,A,3,0,0
+Messidor-2 images,A,3,1,0
+Messidor-2 images,A,3,2,46
+Messidor-2 images,A,3,3,12
+Messidor-2 images,A,3,4,1
+Messidor-2 images,A,4,0,0
+Messidor-2 images,A,4,1,1
+Messidor-2 images,A,4,2,6
+Messidor-2 images,A,4,3,6
+Messidor-2 images,A,4,4,19
+Messidor-2 images,I,0,0,901
+Messidor-2 images,I,0,1,43
+Messidor-2 images,I,0,2,14
+Messidor-2 images,I,0,3,0
+Messidor-2 images,I,0,4,0
+Messidor-2 images,I,1,0,123
+Messidor-2 images,I,1,1,77
+Messidor-2 images,I,1,2,13
+Messidor-2 images,I,1,3,1
+Messidor-2 images,I,1,4,0
+Messidor-2 images,I,2,0,23
+Messidor-2 images,I,2,1,88
+Messidor-2 images,I,2,2,158
+Messidor-2 images,I,2,3,2
+Messidor-2 images,I,2,4,0
+Messidor-2 images,I,3,0,0
+Messidor-2 images,I,3,1,0
+Messidor-2 images,I,3,2,47
+Messidor-2 images,I,3,3,12
+Messidor-2 images,I,3,4,0
+Messidor-2 images,I,4,0,0
+Messidor-2 images,I,4,1,0
+Messidor-2 images,I,4,2,7
+Messidor-2 images,I,4,3,3
+Messidor-2 images,I,4,4,22
+Messidor-2 exams,Paper,0,0,382
+Messidor-2 exams,Paper,0,1,19
+Messidor-2 exams,Paper,0,2,1
+Messidor-2 exams,Paper,0,3,0
+Messidor-2 exams,Paper,0,4,1
+Messidor-2 exams,Paper,1,0,84
+Messidor-2 exams,Paper,1,1,28
+Messidor-2 exams,Paper,1,2,1
+Messidor-2 exams,Paper,1,3,1
+Messidor-2 exams,Paper,1,4,0
+Messidor-2 exams,Paper,2,0,24
+Messidor-2 exams,Paper,2,1,76
+Messidor-2 exams,Paper,2,2,24
+Messidor-2 exams,Paper,2,3,1
+Messidor-2 exams,Paper,2,4,0
+Messidor-2 exams,Paper,3,0,0
+Messidor-2 exams,Paper,3,1,0
+Messidor-2 exams,Paper,3,2,22
+Messidor-2 exams,Paper,3,3,8
+Messidor-2 exams,Paper,3,4,1
+Messidor-2 exams,Paper,4,0,0
+Messidor-2 exams,Paper,4,1,1
+Messidor-2 exams,Paper,4,2,3
+Messidor-2 exams,Paper,4,3,1
+Messidor-2 exams,Paper,4,4,13
+Messidor-2 exams,A,0,0,347
+Messidor-2 exams,A,0,1,47
+Messidor-2 exams,A,0,2,9
+Messidor-2 exams,A,0,3,0
+Messidor-2 exams,A,0,4,0
+Messidor-2 exams,A,1,0,56
+Messidor-2 exams,A,1,1,48
+Messidor-2 exams,A,1,2,8
+Messidor-2 exams,A,1,3,2
+Messidor-2 exams,A,1,4,0
+Messidor-2 exams,A,2,0,8
+Messidor-2 exams,A,2,1,42
+Messidor-2 exams,A,2,2,74
+Messidor-2 exams,A,2,3,1
+Messidor-2 exams,A,2,4,0
+Messidor-2 exams,A,3,0,0
+Messidor-2 exams,A,3,1,0
+Messidor-2 exams,A,3,2,22
+Messidor-2 exams,A,3,3,8
+Messidor-2 exams,A,3,4,1
+Messidor-2 exams,A,4,0,0
+Messidor-2 exams,A,4,1,1
+Messidor-2 exams,A,4,2,2
+Messidor-2 exams,A,4,3,4
+Messidor-2 exams,A,4,4,11
+Messidor-2 exams,I,0,0,373
+Messidor-2 exams,I,0,1,21
+Messidor-2 exams,I,0,2,9
+Messidor-2 exams,I,0,3,0
+Messidor-2 exams,I,0,4,0
+Messidor-2 exams,I,1,0,61
+Messidor-2 exams,I,1,1,43
+Messidor-2 exams,I,1,2,9
+Messidor-2 exams,I,1,3,1
+Messidor-2 exams,I,1,4,0
+Messidor-2 exams,I,2,0,6
+Messidor-2 exams,I,2,1,44
+Messidor-2 exams,I,2,2,74
+Messidor-2 exams,I,2,3,1
+Messidor-2 exams,I,2,4,0
+Messidor-2 exams,I,3,0,0
+Messidor-2 exams,I,3,1,0
+Messidor-2 exams,I,3,2,23
+Messidor-2 exams,I,3,3,8
+Messidor-2 exams,I,3,4,0
+Messidor-2 exams,I,4,0,0
+Messidor-2 exams,I,4,1,0
+Messidor-2 exams,I,4,2,3
+Messidor-2 exams,I,4,3,1
+Messidor-2 exams,I,4,4,14
+DDR test,Paper,0,0,1877
+DDR test,Paper,0,1,3
+DDR test,Paper,0,2,0
+DDR test,Paper,0,3,0
+DDR test,Paper,0,4,0
+DDR test,Paper,1,0,132
+DDR test,Paper,1,1,50
+DDR test,Paper,1,2,4
+DDR test,Paper,1,3,0
+DDR test,Paper,1,4,3
+DDR test,Paper,2,0,468
+DDR test,Paper,2,1,507
+DDR test,Paper,2,2,313
+DDR test,Paper,2,3,21
+DDR test,Paper,2,4,35
+DDR test,Paper,3,0,2
+DDR test,Paper,3,1,10
+DDR test,Paper,3,2,30
+DDR test,Paper,3,3,16
+DDR test,Paper,3,4,13
+DDR test,Paper,4,0,21
+DDR test,Paper,4,1,15
+DDR test,Paper,4,2,37
+DDR test,Paper,4,3,22
+DDR test,Paper,4,4,180
+DDR test,A,0,0,1811
+DDR test,A,0,1,59
+DDR test,A,0,2,10
+DDR test,A,0,3,0
+DDR test,A,0,4,0
+DDR test,A,1,0,53
+DDR test,A,1,1,89
+DDR test,A,1,2,38
+DDR test,A,1,3,5
+DDR test,A,1,4,4
+DDR test,A,2,0,184
+DDR test,A,2,1,294
+DDR test,A,2,2,734
+DDR test,A,2,3,95
+DDR test,A,2,4,37
+DDR test,A,3,0,0
+DDR test,A,3,1,0
+DDR test,A,3,2,22
+DDR test,A,3,3,38
+DDR test,A,3,4,11
+DDR test,A,4,0,17
+DDR test,A,4,1,7
+DDR test,A,4,2,26
+DDR test,A,4,3,41
+DDR test,A,4,4,184
+DDR test,I,0,0,1836
+DDR test,I,0,1,36
+DDR test,I,0,2,8
+DDR test,I,0,3,0
+DDR test,I,0,4,0
+DDR test,I,1,0,69
+DDR test,I,1,1,75
+DDR test,I,1,2,34
+DDR test,I,1,3,6
+DDR test,I,1,4,5
+DDR test,I,2,0,210
+DDR test,I,2,1,226
+DDR test,I,2,2,734
+DDR test,I,2,3,133
+DDR test,I,2,4,41
+DDR test,I,3,0,0
+DDR test,I,3,1,0
+DDR test,I,3,2,14
+DDR test,I,3,3,45
+DDR test,I,3,4,12
+DDR test,I,4,0,15
+DDR test,I,4,1,3
+DDR test,I,4,2,30
+DDR test,I,4,3,32
+DDR test,I,4,4,195
+IDRiD test,Paper,0,0,29
+IDRiD test,Paper,0,1,5
+IDRiD test,Paper,0,2,0
+IDRiD test,Paper,0,3,0
+IDRiD test,Paper,0,4,0
+IDRiD test,Paper,1,0,2
+IDRiD test,Paper,1,1,2
+IDRiD test,Paper,1,2,1
+IDRiD test,Paper,1,3,0
+IDRiD test,Paper,1,4,0
+IDRiD test,Paper,2,0,7
+IDRiD test,Paper,2,1,6
+IDRiD test,Paper,2,2,16
+IDRiD test,Paper,2,3,2
+IDRiD test,Paper,2,4,1
+IDRiD test,Paper,3,0,1
+IDRiD test,Paper,3,1,2
+IDRiD test,Paper,3,2,13
+IDRiD test,Paper,3,3,1
+IDRiD test,Paper,3,4,2
+IDRiD test,Paper,4,0,0
+IDRiD test,Paper,4,1,0
+IDRiD test,Paper,4,2,5
+IDRiD test,Paper,4,3,2
+IDRiD test,Paper,4,4,6
+IDRiD test,A,0,0,19
+IDRiD test,A,0,1,10
+IDRiD test,A,0,2,5
+IDRiD test,A,0,3,0
+IDRiD test,A,0,4,0
+IDRiD test,A,1,0,2
+IDRiD test,A,1,1,2
+IDRiD test,A,1,2,1
+IDRiD test,A,1,3,0
+IDRiD test,A,1,4,0
+IDRiD test,A,2,0,0
+IDRiD test,A,2,1,7
+IDRiD test,A,2,2,20
+IDRiD test,A,2,3,4
+IDRiD test,A,2,4,1
+IDRiD test,A,3,0,0
+IDRiD test,A,3,1,1
+IDRiD test,A,3,2,16
+IDRiD test,A,3,3,2
+IDRiD test,A,3,4,0
+IDRiD test,A,4,0,0
+IDRiD test,A,4,1,0
+IDRiD test,A,4,2,4
+IDRiD test,A,4,3,4
+IDRiD test,A,4,4,5
+IDRiD test,I,0,0,21
+IDRiD test,I,0,1,8
+IDRiD test,I,0,2,5
+IDRiD test,I,0,3,0
+IDRiD test,I,0,4,0
+IDRiD test,I,1,0,2
+IDRiD test,I,1,1,2
+IDRiD test,I,1,2,1
+IDRiD test,I,1,3,0
+IDRiD test,I,1,4,0
+IDRiD test,I,2,0,1
+IDRiD test,I,2,1,7
+IDRiD test,I,2,2,16
+IDRiD test,I,2,3,8
+IDRiD test,I,2,4,0
+IDRiD test,I,3,0,0
+IDRiD test,I,3,1,1
+IDRiD test,I,3,2,15
+IDRiD test,I,3,3,3
+IDRiD test,I,3,4,0
+IDRiD test,I,4,0,0
+IDRiD test,I,4,1,0
+IDRiD test,I,4,2,2
+IDRiD test,I,4,3,5
+IDRiD test,I,4,4,6
+"MAPLES-198, published",Paper,0,0,14
+"MAPLES-198, published",Paper,0,1,0
+"MAPLES-198, published",Paper,0,2,0
+"MAPLES-198, published",Paper,0,3,0
+"MAPLES-198, published",Paper,0,4,0
+"MAPLES-198, published",Paper,1,0,75
+"MAPLES-198, published",Paper,1,1,64
+"MAPLES-198, published",Paper,1,2,16
+"MAPLES-198, published",Paper,1,3,0
+"MAPLES-198, published",Paper,1,4,0
+"MAPLES-198, published",Paper,2,0,0
+"MAPLES-198, published",Paper,2,1,3
+"MAPLES-198, published",Paper,2,2,12
+"MAPLES-198, published",Paper,2,3,0
+"MAPLES-198, published",Paper,2,4,0
+"MAPLES-198, published",Paper,3,0,1
+"MAPLES-198, published",Paper,3,1,1
+"MAPLES-198, published",Paper,3,2,6
+"MAPLES-198, published",Paper,3,3,1
+"MAPLES-198, published",Paper,3,4,1
+"MAPLES-198, published",Paper,4,0,0
+"MAPLES-198, published",Paper,4,1,0
+"MAPLES-198, published",Paper,4,2,2
+"MAPLES-198, published",Paper,4,3,0
+"MAPLES-198, published",Paper,4,4,2
+"MAPLES-198, published",A,0,0,14
+"MAPLES-198, published",A,0,1,0
+"MAPLES-198, published",A,0,2,0
+"MAPLES-198, published",A,0,3,0
+"MAPLES-198, published",A,0,4,0
+"MAPLES-198, published",A,1,0,40
+"MAPLES-198, published",A,1,1,50
+"MAPLES-198, published",A,1,2,64
+"MAPLES-198, published",A,1,3,1
+"MAPLES-198, published",A,1,4,0
+"MAPLES-198, published",A,2,0,0
+"MAPLES-198, published",A,2,1,0
+"MAPLES-198, published",A,2,2,15
+"MAPLES-198, published",A,2,3,0
+"MAPLES-198, published",A,2,4,0
+"MAPLES-198, published",A,3,0,1
+"MAPLES-198, published",A,3,1,0
+"MAPLES-198, published",A,3,2,7
+"MAPLES-198, published",A,3,3,1
+"MAPLES-198, published",A,3,4,1
+"MAPLES-198, published",A,4,0,0
+"MAPLES-198, published",A,4,1,0
+"MAPLES-198, published",A,4,2,2
+"MAPLES-198, published",A,4,3,1
+"MAPLES-198, published",A,4,4,1
+"MAPLES-198, published",I,0,0,14
+"MAPLES-198, published",I,0,1,0
+"MAPLES-198, published",I,0,2,0
+"MAPLES-198, published",I,0,3,0
+"MAPLES-198, published",I,0,4,0
+"MAPLES-198, published",I,1,0,39
+"MAPLES-198, published",I,1,1,46
+"MAPLES-198, published",I,1,2,69
+"MAPLES-198, published",I,1,3,1
+"MAPLES-198, published",I,1,4,0
+"MAPLES-198, published",I,2,0,0
+"MAPLES-198, published",I,2,1,0
+"MAPLES-198, published",I,2,2,15
+"MAPLES-198, published",I,2,3,0
+"MAPLES-198, published",I,2,4,0
+"MAPLES-198, published",I,3,0,1
+"MAPLES-198, published",I,3,1,0
+"MAPLES-198, published",I,3,2,7
+"MAPLES-198, published",I,3,3,2
+"MAPLES-198, published",I,3,4,0
+"MAPLES-198, published",I,4,0,0
+"MAPLES-198, published",I,4,1,0
+"MAPLES-198, published",I,4,2,1
+"MAPLES-198, published",I,4,3,1
+"MAPLES-198, published",I,4,4,2
+"MAPLES-198, mask-ICDR",Paper,0,0,5
+"MAPLES-198, mask-ICDR",Paper,0,1,0
+"MAPLES-198, mask-ICDR",Paper,0,2,0
+"MAPLES-198, mask-ICDR",Paper,0,3,0
+"MAPLES-198, mask-ICDR",Paper,0,4,0
+"MAPLES-198, mask-ICDR",Paper,1,0,37
+"MAPLES-198, mask-ICDR",Paper,1,1,6
+"MAPLES-198, mask-ICDR",Paper,1,2,0
+"MAPLES-198, mask-ICDR",Paper,1,3,0
+"MAPLES-198, mask-ICDR",Paper,1,4,0
+"MAPLES-198, mask-ICDR",Paper,2,0,47
+"MAPLES-198, mask-ICDR",Paper,2,1,61
+"MAPLES-198, mask-ICDR",Paper,2,2,33
+"MAPLES-198, mask-ICDR",Paper,2,3,1
+"MAPLES-198, mask-ICDR",Paper,2,4,2
+"MAPLES-198, mask-ICDR",Paper,3,0,0
+"MAPLES-198, mask-ICDR",Paper,3,1,0
+"MAPLES-198, mask-ICDR",Paper,3,2,0
+"MAPLES-198, mask-ICDR",Paper,3,3,0
+"MAPLES-198, mask-ICDR",Paper,3,4,0
+"MAPLES-198, mask-ICDR",Paper,4,0,1
+"MAPLES-198, mask-ICDR",Paper,4,1,1
+"MAPLES-198, mask-ICDR",Paper,4,2,3
+"MAPLES-198, mask-ICDR",Paper,4,3,0
+"MAPLES-198, mask-ICDR",Paper,4,4,1
+"MAPLES-198, mask-ICDR",A,0,0,5
+"MAPLES-198, mask-ICDR",A,0,1,0
+"MAPLES-198, mask-ICDR",A,0,2,0
+"MAPLES-198, mask-ICDR",A,0,3,0
+"MAPLES-198, mask-ICDR",A,0,4,0
+"MAPLES-198, mask-ICDR",A,1,0,26
+"MAPLES-198, mask-ICDR",A,1,1,14
+"MAPLES-198, mask-ICDR",A,1,2,3
+"MAPLES-198, mask-ICDR",A,1,3,0
+"MAPLES-198, mask-ICDR",A,1,4,0
+"MAPLES-198, mask-ICDR",A,2,0,23
+"MAPLES-198, mask-ICDR",A,2,1,35
+"MAPLES-198, mask-ICDR",A,2,2,83
+"MAPLES-198, mask-ICDR",A,2,3,1
+"MAPLES-198, mask-ICDR",A,2,4,2
+"MAPLES-198, mask-ICDR",A,3,0,0
+"MAPLES-198, mask-ICDR",A,3,1,0
+"MAPLES-198, mask-ICDR",A,3,2,0
+"MAPLES-198, mask-ICDR",A,3,3,0
+"MAPLES-198, mask-ICDR",A,3,4,0
+"MAPLES-198, mask-ICDR",A,4,0,1
+"MAPLES-198, mask-ICDR",A,4,1,1
+"MAPLES-198, mask-ICDR",A,4,2,2
+"MAPLES-198, mask-ICDR",A,4,3,2
+"MAPLES-198, mask-ICDR",A,4,4,0
+"MAPLES-198, mask-ICDR",I,0,0,5
+"MAPLES-198, mask-ICDR",I,0,1,0
+"MAPLES-198, mask-ICDR",I,0,2,0
+"MAPLES-198, mask-ICDR",I,0,3,0
+"MAPLES-198, mask-ICDR",I,0,4,0
+"MAPLES-198, mask-ICDR",I,1,0,27
+"MAPLES-198, mask-ICDR",I,1,1,14
+"MAPLES-198, mask-ICDR",I,1,2,2
+"MAPLES-198, mask-ICDR",I,1,3,0
+"MAPLES-198, mask-ICDR",I,1,4,0
+"MAPLES-198, mask-ICDR",I,2,0,22
+"MAPLES-198, mask-ICDR",I,2,1,30
+"MAPLES-198, mask-ICDR",I,2,2,88
+"MAPLES-198, mask-ICDR",I,2,3,3
+"MAPLES-198, mask-ICDR",I,2,4,1
+"MAPLES-198, mask-ICDR",I,3,0,0
+"MAPLES-198, mask-ICDR",I,3,1,0
+"MAPLES-198, mask-ICDR",I,3,2,0
+"MAPLES-198, mask-ICDR",I,3,3,0
+"MAPLES-198, mask-ICDR",I,3,4,0
+"MAPLES-198, mask-ICDR",I,4,0,0
+"MAPLES-198, mask-ICDR",I,4,1,2
+"MAPLES-198, mask-ICDR",I,4,2,2
+"MAPLES-198, mask-ICDR",I,4,3,1
+"MAPLES-198, mask-ICDR",I,4,4,1
+"MAPLES official test, published",Paper,0,0,2
+"MAPLES official test, published",Paper,0,1,0
+"MAPLES official test, published",Paper,0,2,0
+"MAPLES official test, published",Paper,0,3,0
+"MAPLES official test, published",Paper,0,4,0
+"MAPLES official test, published",Paper,1,0,33
+"MAPLES official test, published",Paper,1,1,15
+"MAPLES official test, published",Paper,1,2,6
+"MAPLES official test, published",Paper,1,3,0
+"MAPLES official test, published",Paper,1,4,0
+"MAPLES official test, published",Paper,2,0,0
+"MAPLES official test, published",Paper,2,1,1
+"MAPLES official test, published",Paper,2,2,2
+"MAPLES official test, published",Paper,2,3,0
+"MAPLES official test, published",Paper,2,4,0
+"MAPLES official test, published",Paper,3,0,0
+"MAPLES official test, published",Paper,3,1,0
+"MAPLES official test, published",Paper,3,2,1
+"MAPLES official test, published",Paper,3,3,0
+"MAPLES official test, published",Paper,3,4,0
+"MAPLES official test, published",Paper,4,0,0
+"MAPLES official test, published",Paper,4,1,0
+"MAPLES official test, published",Paper,4,2,0
+"MAPLES official test, published",Paper,4,3,0
+"MAPLES official test, published",Paper,4,4,0
+"MAPLES official test, published",A,0,0,2
+"MAPLES official test, published",A,0,1,0
+"MAPLES official test, published",A,0,2,0
+"MAPLES official test, published",A,0,3,0
+"MAPLES official test, published",A,0,4,0
+"MAPLES official test, published",A,1,0,19
+"MAPLES official test, published",A,1,1,20
+"MAPLES official test, published",A,1,2,15
+"MAPLES official test, published",A,1,3,0
+"MAPLES official test, published",A,1,4,0
+"MAPLES official test, published",A,2,0,0
+"MAPLES official test, published",A,2,1,0
+"MAPLES official test, published",A,2,2,3
+"MAPLES official test, published",A,2,3,0
+"MAPLES official test, published",A,2,4,0
+"MAPLES official test, published",A,3,0,0
+"MAPLES official test, published",A,3,1,0
+"MAPLES official test, published",A,3,2,0
+"MAPLES official test, published",A,3,3,1
+"MAPLES official test, published",A,3,4,0
+"MAPLES official test, published",A,4,0,0
+"MAPLES official test, published",A,4,1,0
+"MAPLES official test, published",A,4,2,0
+"MAPLES official test, published",A,4,3,0
+"MAPLES official test, published",A,4,4,0
+"MAPLES official test, published",I,0,0,2
+"MAPLES official test, published",I,0,1,0
+"MAPLES official test, published",I,0,2,0
+"MAPLES official test, published",I,0,3,0
+"MAPLES official test, published",I,0,4,0
+"MAPLES official test, published",I,1,0,18
+"MAPLES official test, published",I,1,1,20
+"MAPLES official test, published",I,1,2,16
+"MAPLES official test, published",I,1,3,0
+"MAPLES official test, published",I,1,4,0
+"MAPLES official test, published",I,2,0,0
+"MAPLES official test, published",I,2,1,0
+"MAPLES official test, published",I,2,2,3
+"MAPLES official test, published",I,2,3,0
+"MAPLES official test, published",I,2,4,0
+"MAPLES official test, published",I,3,0,0
+"MAPLES official test, published",I,3,1,0
+"MAPLES official test, published",I,3,2,0
+"MAPLES official test, published",I,3,3,1
+"MAPLES official test, published",I,3,4,0
+"MAPLES official test, published",I,4,0,0
+"MAPLES official test, published",I,4,1,0
+"MAPLES official test, published",I,4,2,0
+"MAPLES official test, published",I,4,3,0
+"MAPLES official test, published",I,4,4,0
+"MAPLES official test, mask-ICDR",Paper,0,0,0
+"MAPLES official test, mask-ICDR",Paper,0,1,0
+"MAPLES official test, mask-ICDR",Paper,0,2,0
+"MAPLES official test, mask-ICDR",Paper,0,3,0
+"MAPLES official test, mask-ICDR",Paper,0,4,0
+"MAPLES official test, mask-ICDR",Paper,1,0,16
+"MAPLES official test, mask-ICDR",Paper,1,1,2
+"MAPLES official test, mask-ICDR",Paper,1,2,0
+"MAPLES official test, mask-ICDR",Paper,1,3,0
+"MAPLES official test, mask-ICDR",Paper,1,4,0
+"MAPLES official test, mask-ICDR",Paper,2,0,19
+"MAPLES official test, mask-ICDR",Paper,2,1,14
+"MAPLES official test, mask-ICDR",Paper,2,2,7
+"MAPLES official test, mask-ICDR",Paper,2,3,0
+"MAPLES official test, mask-ICDR",Paper,2,4,0
+"MAPLES official test, mask-ICDR",Paper,3,0,0
+"MAPLES official test, mask-ICDR",Paper,3,1,0
+"MAPLES official test, mask-ICDR",Paper,3,2,0
+"MAPLES official test, mask-ICDR",Paper,3,3,0
+"MAPLES official test, mask-ICDR",Paper,3,4,0
+"MAPLES official test, mask-ICDR",Paper,4,0,0
+"MAPLES official test, mask-ICDR",Paper,4,1,0
+"MAPLES official test, mask-ICDR",Paper,4,2,2
+"MAPLES official test, mask-ICDR",Paper,4,3,0
+"MAPLES official test, mask-ICDR",Paper,4,4,0
+"MAPLES official test, mask-ICDR",A,0,0,0
+"MAPLES official test, mask-ICDR",A,0,1,0
+"MAPLES official test, mask-ICDR",A,0,2,0
+"MAPLES official test, mask-ICDR",A,0,3,0
+"MAPLES official test, mask-ICDR",A,0,4,0
+"MAPLES official test, mask-ICDR",A,1,0,10
+"MAPLES official test, mask-ICDR",A,1,1,8
+"MAPLES official test, mask-ICDR",A,1,2,0
+"MAPLES official test, mask-ICDR",A,1,3,0
+"MAPLES official test, mask-ICDR",A,1,4,0
+"MAPLES official test, mask-ICDR",A,2,0,11
+"MAPLES official test, mask-ICDR",A,2,1,12
+"MAPLES official test, mask-ICDR",A,2,2,17
+"MAPLES official test, mask-ICDR",A,2,3,0
+"MAPLES official test, mask-ICDR",A,2,4,0
+"MAPLES official test, mask-ICDR",A,3,0,0
+"MAPLES official test, mask-ICDR",A,3,1,0
+"MAPLES official test, mask-ICDR",A,3,2,0
+"MAPLES official test, mask-ICDR",A,3,3,0
+"MAPLES official test, mask-ICDR",A,3,4,0
+"MAPLES official test, mask-ICDR",A,4,0,0
+"MAPLES official test, mask-ICDR",A,4,1,0
+"MAPLES official test, mask-ICDR",A,4,2,1
+"MAPLES official test, mask-ICDR",A,4,3,1
+"MAPLES official test, mask-ICDR",A,4,4,0
+"MAPLES official test, mask-ICDR",I,0,0,0
+"MAPLES official test, mask-ICDR",I,0,1,0
+"MAPLES official test, mask-ICDR",I,0,2,0
+"MAPLES official test, mask-ICDR",I,0,3,0
+"MAPLES official test, mask-ICDR",I,0,4,0
+"MAPLES official test, mask-ICDR",I,1,0,12
+"MAPLES official test, mask-ICDR",I,1,1,6
+"MAPLES official test, mask-ICDR",I,1,2,0
+"MAPLES official test, mask-ICDR",I,1,3,0
+"MAPLES official test, mask-ICDR",I,1,4,0
+"MAPLES official test, mask-ICDR",I,2,0,8
+"MAPLES official test, mask-ICDR",I,2,1,14
+"MAPLES official test, mask-ICDR",I,2,2,18
+"MAPLES official test, mask-ICDR",I,2,3,0
+"MAPLES official test, mask-ICDR",I,2,4,0
+"MAPLES official test, mask-ICDR",I,3,0,0
+"MAPLES official test, mask-ICDR",I,3,1,0
+"MAPLES official test, mask-ICDR",I,3,2,0
+"MAPLES official test, mask-ICDR",I,3,3,0
+"MAPLES official test, mask-ICDR",I,3,4,0
+"MAPLES official test, mask-ICDR",I,4,0,0
+"MAPLES official test, mask-ICDR",I,4,1,0
+"MAPLES official test, mask-ICDR",I,4,2,1
+"MAPLES official test, mask-ICDR",I,4,3,1
+"MAPLES official test, mask-ICDR",I,4,4,0
