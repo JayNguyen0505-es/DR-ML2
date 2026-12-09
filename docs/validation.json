@@ -1,0 +1,90 @@
+{
+  "parity_checks.json": {
+    "cpu_only": true,
+    "checks": 47,
+    "passed": [
+      "messidor locked score parity",
+      "messidor locked grade parity",
+      "Messidor ITUNE Accuracy CI parity",
+      "Messidor ITUNE QWK CI parity",
+      "Messidor ITUNE Mild recall CI parity",
+      "Messidor ITUNE Mild to 0 CI parity",
+      "Messidor ITUNE Any-DR AUC CI parity",
+      "Messidor ITUNE Ref. AUC CI parity",
+      "Messidor ITUNE Ref. sens. CI parity",
+      "Messidor ITUNE Ref. spec. CI parity",
+      "Messidor Paper Accuracy CI parity",
+      "Messidor Paper QWK CI parity",
+      "Messidor Paper Mild recall CI parity",
+      "Messidor Paper Mild to 0 CI parity",
+      "Messidor Paper Any-DR AUC CI parity",
+      "Messidor Paper Ref. AUC CI parity",
+      "Messidor Paper Ref. sens. CI parity",
+      "Messidor Paper Ref. spec. CI parity",
+      "Messidor I Accuracy CI parity",
+      "Messidor I QWK CI parity",
+      "Messidor I Mild recall CI parity",
+      "Messidor I Mild to 0 CI parity",
+      "Messidor I Any-DR AUC CI parity",
+      "Messidor I Ref. AUC CI parity",
+      "Messidor I Ref. sens. CI parity",
+      "Messidor I Ref. spec. CI parity",
+      "Messidor B7 Accuracy CI parity",
+      "Messidor B7 QWK CI parity",
+      "Messidor B7 Mild recall CI parity",
+      "Messidor B7 Mild to 0 CI parity",
+      "Messidor B7 Any-DR AUC CI parity",
+      "Messidor B7 Ref. AUC CI parity",
+      "Messidor B7 Ref. sens. CI parity",
+      "Messidor B7 Ref. spec. CI parity",
+      "messidor_all locked score parity",
+      "messidor_all locked grade parity",
+      "ddr locked score parity",
+      "ddr locked grade parity",
+      "idrid locked score parity",
+      "idrid locked grade parity",
+      "maples locked score parity",
+      "maples locked grade parity",
+      "original crop (24, 32, 3)",
+      "original CLAHE (24, 32, 3)",
+      "original crop (64, 64, 3)",
+      "original CLAHE (64, 64, 3)",
+      "APTOS all five folds exact parity"
+    ],
+    "external_forwards": 0,
+    "weights_trained": 0
+  },
+  "manifest_calibration_checks.json": {
+    "checks": [
+      "train all rows, columns, groups and partitions match",
+      "select all rows, columns, groups and partitions match",
+      "cal all rows, columns, groups and partitions match",
+      "16-bootstrap final ITUNE calibration reproduces locked cutoffs"
+    ],
+    "seconds": 7.888324609957635,
+    "cpu_only": true
+  },
+  "model_checks.json": {
+    "cpu_only": true,
+    "pretrained_downloads": 0,
+    "B7_parameter_count": 64608819,
+    "B7_state_dict_compatibility": true,
+    "B7_synthetic_forward_parity": true,
+    "DINO_scalar_head": true
+  },
+  "paper_adapter_checks.json": {
+    "cpu_only": true,
+    "stage1_epoch_resume": true,
+    "stage2_epoch_resume": true,
+    "synthetic_model": true
+  },
+  "cpu_suite": {
+    "tests_passed": 17,
+    "synthetic_smoke": true,
+    "aggregate_result_checks": 482,
+    "ruff": "pass",
+    "black": "69 files unchanged",
+    "external_network_forwards": 0,
+    "training_on_real_data": false
+  }
+}

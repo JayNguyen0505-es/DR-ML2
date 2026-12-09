@@ -1,0 +1,182 @@
+[
+  {
+    "source": "ProjectDR2026/src/training/preprocessing.py",
+    "sha256": "29788b47feb0eaab3e099da619247d1d0d7132d61368a449bba2fc302a100c76",
+    "destination": "src/dr_ml2/preprocessing.py",
+    "packaged_sha256": "8479671c80b68073812afad0cd45fef97c07e98cafc60ced8339443978e564cd"
+  },
+  {
+    "source": "ProjectDR2026/src/training/augmentation.py",
+    "sha256": "60c2895531ecfbe715d5f5897d55858eee7f8ce3bc02c50066ab22f91f2a38be",
+    "destination": "src/dr_ml2/data/augmentation.py",
+    "packaged_sha256": "55c771c6fdb219069d1849d21d74e4d78e66140b6f86d56161237acb075fc6f6"
+  },
+  {
+    "source": "ProjectDR2026/src/training/model.py",
+    "sha256": "9c035a05f409faad1dba20b00203da3f03d9e4d787455533ffa02c514fff589c",
+    "destination": "src/dr_ml2/models/paper.py",
+    "packaged_sha256": "761c62e9fd4d4c1077c9a705c1066dc40395a493d0bfa3e8535c2938f1878b92"
+  },
+  {
+    "source": "ProjectDR2026/src/training/rounder.py",
+    "sha256": "0a14e431625117eb41c316765094726400b2229ba2f740201de1ce3628b12f65",
+    "destination": "src/dr_ml2/calibrate/paper_rounder.py",
+    "packaged_sha256": "6cc9f1421f3aefa3749d89171d40ac0c4d248cd1b6b807111ec14212d23c3db0"
+  },
+  {
+    "source": "A_multisource/checkpointing.py",
+    "sha256": "a9ef9a9ebd477e4ed818ed1264f3b0c62f5a0fe4447e968e8a4ad5dccbb24b47",
+    "destination": "src/dr_ml2/models/checkpointing.py",
+    "packaged_sha256": "523b47307463984d51c0db6f1ba6b9388a53fba045aab08d36aebaad0280d0df"
+  },
+  {
+    "source": "FULLB/compact/transfer.py",
+    "sha256": "b653f1d17339887763d0ca7ed141b31619890a851f2781c4ef941909df631a64",
+    "destination": "src/dr_ml2/models/transfer.py",
+    "packaged_sha256": "b653f1d17339887763d0ca7ed141b31619890a851f2781c4ef941909df631a64"
+  },
+  {
+    "source": "ITUNE/base_metrics.py",
+    "sha256": "df9233c1391e7a48e2d541b8154ad06e7dccb81603e21a70be14702a7b550ed1",
+    "destination": "src/dr_ml2/evaluate/metrics.py",
+    "packaged_sha256": "30405bbbfdbe95c690896bff0b6ed87ea8a0a1609a9335a20742a2b4af67c724"
+  },
+  {
+    "source": "ITUNE/calibration.py",
+    "sha256": "671f08887a8c88e2cc53796ab0086a136925a34aebd3597466dd1711b65394cc",
+    "destination": "src/dr_ml2/calibrate/itune.py",
+    "packaged_sha256": "9eb086e2f03b4b26879bb2f2b4bdc14e40ea04a1f9021d6e13efb4e81ae09f05"
+  },
+  {
+    "source": "FULLB/compact/early_stop.py",
+    "sha256": "33f8773063c9fbe5f7872b19694ebbf363f3f5fb6f88bbd41e337f8234f9237d",
+    "destination": "src/dr_ml2/train/early_stop.py",
+    "packaged_sha256": "f389252aeed29dc819704cb7850490da17deb687daffc0364ebca8f7dd5115fb"
+  },
+  {
+    "source": "FULLB/compact/source_data.py",
+    "sha256": "d5af7fac7673884d137dea0ea2699fd30165f330e68fce4d43a922e9ba6c5d1a",
+    "destination": "src/dr_ml2/data/sampling.py",
+    "packaged_sha256": "3268bb0568ae997730010313d4357e640b46597cdba3bc6797f46c051f97442f"
+  },
+  {
+    "source": "FULLB/compact/images.py",
+    "sha256": "1c47a5eae67a954a8568fd2fc2bab61165b32a65be4c5d766bbb5435ce4b5655",
+    "destination": "src/dr_ml2/data/compact.py",
+    "packaged_sha256": "96b3bf24efe13f9bd3293f255288f80dc41e9985a44d18221111714bfc7e5cbd"
+  },
+  {
+    "source": "FULLB/compact/precision.py",
+    "sha256": "e00fbefe058101ea6c8fb4d4954bc1d11246b8f84f3f219e2c84b92a28e52d7f",
+    "destination": "src/dr_ml2/models/precision.py",
+    "packaged_sha256": "1ebb2b74e371d77ec67c22c76262ae8a765f6c9ee9b55e71be60b645c5df6cee"
+  },
+  {
+    "source": "FULLB/compact/network.py",
+    "sha256": "3a2aaf246de779e2b192459f4a6120e638caeed483abc2650a3eb6b3da1d70eb",
+    "destination": "src/dr_ml2/models/compact.py",
+    "packaged_sha256": "0604140b44facb657562e56f102edf7046f5db4e31311055048c75ba9d4badc8"
+  },
+  {
+    "source": "ProjectDR2026/src/training/train_stage1.py",
+    "sha256": "a7d40c8d932e14ce48e7bd403743fa9a5edaba6823638ef6fc9e6b3dc345608f",
+    "destination": "src/dr_ml2/train/paper_stage1.py",
+    "packaged_sha256": "3051708a725f5e2c4795565b63d1bbc311409a1742540288609067cc3b95d843"
+  },
+  {
+    "source": "ProjectDR2026/src/training/train_stage2.py",
+    "sha256": "3a0e8549bcc9c8557d229d4f20e11baaca8deca822183bd83b418d83d474c1d7",
+    "destination": "src/dr_ml2/train/paper_stage2.py",
+    "packaged_sha256": "8b203a80b9dd682e1721ccc34026cd692b6e28e89a4d620ec53cae3a24e8ce6a"
+  },
+  {
+    "source": "A_multisource/train.py",
+    "sha256": "44451b2fa4275cf9e31a0fd03a471ffbe68ebd120fb0e1e48a71955e248c5aca",
+    "destination": "src/dr_ml2/train/multisource.py",
+    "packaged_sha256": "7b120a559699f56492e429799672bc6251965bed05227774b4c926b5a3fcc50e"
+  },
+  {
+    "source": "I_ms768/train.py",
+    "sha256": "273cf0d36f6e2cb6a166d4c9d74030079b6c1f1ce07921295b8076ae0d70ee8c",
+    "destination": "src/dr_ml2/train/progressive.py",
+    "packaged_sha256": "f47231f384d7239bf12a5e70edc357909f05a45e2a1d19cf67d4c8c34afe785b"
+  },
+  {
+    "source": "FIX2/locked_u_metrics.py",
+    "sha256": "53a40586e30f7fb858d47a10bcfa457dced0f537f925d24c8fc5d7a45e40c709",
+    "destination": "src/dr_ml2/stats/weighted.py",
+    "packaged_sha256": "1650b9e64200edb3feea1b2f963144dd8d1987e1261d802e1513c0b4ad1d73a9"
+  },
+  {
+    "source": "EXT_primary/analyze.py",
+    "sha256": "6ba1feb4168683b165011e85400405fb236c047ecbedfc6d6a8b32909adc8ed6",
+    "destination": "src/dr_ml2/stats/operating.py",
+    "packaged_sha256": "a51a6ad417133575999f08d95f01834d0da5b0ce3bd442ebf2f2dd743ccace5a"
+  },
+  {
+    "source": "ITUNE/external.py",
+    "sha256": "4c6d7923f92aaa55b9a848916ee8cb59e592104068226c1c0ddf9ad46788673f",
+    "destination": "src/dr_ml2/stats/cluster.py",
+    "packaged_sha256": "bf9f09ecbcb6a47571b659026be4030c15ee3116603016727d46b48daea318db"
+  },
+  {
+    "source": "FULLB/compact/fit.py",
+    "sha256": "92fcca9b95999f027ba1bdc853767c6ad2834c8e775902611c02ad398bf08220",
+    "destination": "src/dr_ml2/train/fullb.py",
+    "packaged_sha256": "0737ffc989f6a3094ce39eb25c312c1a22d5375c51cd4c3f703cef1b1647db78"
+  },
+  {
+    "source": "ITUNE/source.py",
+    "sha256": "d973dabb2ec4bcad4a609fa1c0030fbbc13a228e362cf4bb045d513080671fb1",
+    "destination": "src/dr_ml2/calibrate/selection.py",
+    "packaged_sha256": "188da861012a3c5ac86a531e3a85369bc113921c651290051dddfb5c9309adb0"
+  },
+  {
+    "source": "A_multisource/make_cache.py",
+    "sha256": "d5b2a4b48b30d24f807424c780803874dd5365fb656446eadd48285a07a7afb2",
+    "destination": "src/dr_ml2/data/manifests.py",
+    "packaged_sha256": "d02dba5666d711f94bc5c07f6357677141a91bb360ee9fbbd48ab52900f89442"
+  },
+  {
+    "source": "A_multisource/make_cache.py",
+    "sha256": "d5b2a4b48b30d24f807424c780803874dd5365fb656446eadd48285a07a7afb2",
+    "destination": "src/dr_ml2/data/cache.py",
+    "packaged_sha256": "7b2f2b410f3652dd70eb1e3ccb2425d7ae7da4f682e07072cdf66ad5ba2593ec"
+  },
+  {
+    "source": "I_ms768/cache768.py",
+    "sha256": "3abba71fc165bde4e5a2a6ce47b1257965e539f808b18ddc3ab09cf653bc0bfe",
+    "destination": "scripts/prepare_i_manifest.py",
+    "packaged_sha256": "0b2fac1b1e8e480c10f257bca7d235f5acb64f1deda6f3c64c6463ce3617f975"
+  },
+  {
+    "source": "FULLB/engine/manifests.py",
+    "sha256": "6849bee96aff13e8d0376413ca7b3a02158393f7ab7e1c329b579dff1694129d",
+    "destination": "src/dr_ml2/data/fullb_manifests.py",
+    "packaged_sha256": "ab831dcb8bdf3431293729c06b9b8a5bc903d592ef0dcb7523b4f2238392bcdc"
+  },
+  {
+    "source": "FULLB/phaseb/prepare.py",
+    "sha256": "cf18c39463a6331d3d09cda8e4a8650cd40695b4337d563444561a4e8f53c4ac",
+    "destination": "src/dr_ml2/data/fullb_manifests.py",
+    "packaged_sha256": "ab831dcb8bdf3431293729c06b9b8a5bc903d592ef0dcb7523b4f2238392bcdc"
+  },
+  {
+    "source": "FULLB/compact/runner.py",
+    "sha256": "b5e430a8f75da0bc5643ebdc5a05b15118b5a3841029da32fc10393a065a8756",
+    "destination": "src/dr_ml2/calibrate/b7.py",
+    "packaged_sha256": "475a2f19538069767aa6fd0e44b557a0faa416896c34e476bf73ab1f4ddfdc48"
+  },
+  {
+    "source": "ITUNE/infer.py",
+    "sha256": "b1733c660d5500f6219bd8fc75742f046f6e24cc23ba30edaea916e73e1b45d0",
+    "destination": "src/dr_ml2/evaluate/infer.py",
+    "packaged_sha256": "330454f19083a701961e959cb6a16c524db8387905c2fdd448b1aaf20774a8ed"
+  },
+  {
+    "source": "ITUNE/source.py",
+    "sha256": "d973dabb2ec4bcad4a609fa1c0030fbbc13a228e362cf4bb045d513080671fb1",
+    "destination": "src/dr_ml2/data/manifests.py",
+    "packaged_sha256": "d02dba5666d711f94bc5c07f6357677141a91bb360ee9fbbd48ab52900f89442"
+  }
+]
