@@ -1,0 +1,17 @@
+\section{Introduction}
+\label{sec:intro}
+The input is one color fundus photograph. The output is an ordinal diabetic-retinopathy (DR) grade. The five International Clinical Diabetic Retinopathy (ICDR) labels are 0: no apparent DR, 1: mild nonproliferative DR, 2: moderate nonproliferative DR, 3: severe nonproliferative DR, and 4: proliferative DR~\cite{wilkinson2003icdr}. These classes have an order. Predicting grade 4 for a grade-0 image is a larger ordinal error than predicting grade 1. Mild ICDR DR corresponds to microaneurysms only. A photograph-based model predicts a reference label; it does not implement a complete clinical assessment.
+
+The implementation regresses a scalar severity score and converts it to a grade with four cutoffs. This makes two components explicit: the network ranks images, and the decoder places grade boundaries. A model can rank images well yet use a poor transferred boundary. Accuracy, QWK, AUC and referable sensitivity therefore answer different questions.
+
+Training and evaluation images come from different releases. Camera properties, image size, acquisition quality, class proportions and grading conventions can change. This is domain shift. EyePACS, APTOS and FGADR supply source images. Audited Messidor-2, DDR test and IDRiD test supply the main external evaluation panels. MAPLES appears only as an optional published-label sensitivity appendix. Its grading convention differs from ICDR.
+
+The report asks four implementation questions:
+\begin{enumerate}
+\item What changed between the original Paper grader and the A, I and B7-512 pipelines?
+\item Which images and labels entered weight training, checkpoint selection, cutoff fitting and ensemble selection?
+\item Does the locked source-selected ITUNE policy improve external agreement, and how large is its gain over a single B7-512 pipeline?
+\item Where do mild-grade errors, screening trade-offs and the leakage audits limit the conclusions?
+\end{enumerate}
+
+The scope is the EfficientNet-B7 grading lineage and ITUNE. ITUNE includes one DINOv2 member because it is part of the existing lock. It is not a three-B7 ensemble. The grading path uses no lesion-segmentation model or lesion masks. This report describes the code that ran, the aggregate results that were saved, and the historical details that could not be recovered.

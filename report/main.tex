@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,tabularx}
+\usepackage{xcolor,enumitem,microtype,textcomp}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage{xurl}
+\usepackage{caption,placeins}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{17334A}
+\definecolor{teal}{HTML}{007E87}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{4pt}
+\setlist{nosep,leftmargin=1.5em,topsep=4pt}
+\newcommand{\code}[1]{\texttt{\small\path{#1}}}
+\newcommand{\src}[1]{\par{\footnotesize\color{ink}\textbf{Implementation evidence:} \path{#1}.}\par}
+\newcommand{\nval}[1]{\csname num#1\endcsname}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{---}
+\input{tables/numbers}
+\title{\textbf{DR-ML2: Diabetic Retinopathy Grading}\\[5pt]\large EfficientNet-B7 lineage and the locked ITUNE ensemble\\[8pt]\normalsize Machine Learning 2 course report}
+\author{2027\_DR project}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We document an implemented five-grade diabetic-retinopathy grading pipeline. The main model is an EfficientNet-B7 encoder with channel and spatial attention and a scalar regression head. We trace EyePACS pretraining, the original APTOS fine-tune (Paper), multi-source fine-tuning (A), higher-resolution fine-tuning (I), and FULLB B7-512. ITUNE keeps an existing four-member mean ensemble: I768, A600, B7-512 and DINOv2-518 with eight D4 views. Each member has weight 0.25. Source data alone fit its bootstrap Nelder--Mead cutoffs and select the final policy. On \nval{auditretained_images} audited Messidor-2 images, Paper, I, B7-512 and ITUNE have quadratic weighted kappa (QWK) of \nval{MImgPaperqwk}, \nval{MImgIqwk}, \nval{MImgB7512qwk} and \nval{MImgITUNEqwk}. ITUNE minus B7-512 is \nval{MImgB7delta_qwk}, with 95\% CI [\nval{MImgB7delta_qwk_lo}, \nval{MImgB7delta_qwk_hi}] and Holm p=\nval{MImgB7holm_p}. This does not establish an ensemble gain on the primary image panel. DDR and IDRiD use audited restricted cohorts. The report emphasizes exact preprocessing, sampling, training, calibration and evaluation code. Historical command gaps are marked ``not recorded''. Single-seed training, inherited initialization and historical target review limit independence claims.
+\end{abstract}
+\vfill
+\textbf{Reading guide.} Section~\ref{sec:lineage} defines every model before the method details. Tables~\ref{tab:grading} and \ref{tab:screening} contain the main results with intervals. Appendix~\ref{sec:trace} maps implementation claims to files and functions. This report documents completed experiments; its build runs on CPU and performs no new training or external inference.
+\clearpage
+\tableofcontents
+\clearpage
+\input{sections/01_introduction}
+\input{sections/02_lineage}
+\input{sections/03_data}
+\input{sections/04_methods}
+\input{sections/05_evaluation}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_reproducibility}
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\clearpage
+\appendix
+\input{sections/09_appendices}
+\end{document}

@@ -1,0 +1,48 @@
+\section{Evaluation protocol}
+\label{sec:evaluation}
+\subsection{Locked inference and statistical units}
+Primary external forwards use FP32, batch one, autocast disabled and TF32 disabled. Historical Paper/A/I retain their own source-validation cutoffs and historical preprocessing. B7-512 retains FULLB Vcal cutoffs. ITUNE uses the four fixed compact streams and its one final cutoff vector. Its D4 views are eight FP32 forwards. Training BF16 and locked external FP32 are different execution stages. A/I source cutoffs were fitted on their saved BF16 validation scores and retained for locked FP32 external scoring. This precision transfer is part of the reported pipeline.
+
+For a complete two-eye release exam $e$, define
+\begin{equation} y_e=\max(y_{e,L},y_{e,R}),\qquad r_e=\max(r_{e,L},r_{e,R}),\qquad \hat y_e=\hat y(r_e).\end{equation}
+Monotone decoding makes the last quantity equal to the maximum predicted eye grade. In ITUNE, first form each eye's ensemble score, then take the maximum across eyes. Taking each member's worse eye first and then averaging would be a different rule. Only complete retained left/right pairs enter the exam table.
+
+Image-level Messidor uncertainty resamples whole release exams, preserving dependence between two retained eyes. All retained images, including singleton eyes, enter that image panel. Exam-level uncertainty resamples complete exams. Release exams are not guaranteed unique people across visits. DDR/IDRiD do not have complete patient linkage; their evaluator falls back to image IDs. They therefore do not support a claim of patient-clustered external uncertainty.
+\src{src/dr_ml2/evaluate/{infer,exams}.py; src/dr_ml2/stats/cluster.py; configs/infer_*.yaml; results/itune_locked.json:protocol,uncertainty}
+
+\subsection{Metrics}
+Let $C_{ij}$ count reference grade $i$ predicted as grade $j$, $N=\sum_{ij}C_{ij}$, and $C_{i+},C_{+j}$ denote marginal totals. Exact five-grade accuracy and class-$c$ recall are
+\begin{equation}\operatorname{Acc}=\frac{\sum_iC_{ii}}N,\qquad \operatorname{Recall}_c=\frac{C_{cc}}{C_{c+}}.\end{equation}
+Mild recall is $c=1$. Mild-to-zero is $C_{10}/C_{1+}$, not all grade-1 errors.
+
+Quadratic weighted kappa is
+\begin{equation}\operatorname{QWK}=1-\frac{\sum_{i,j}w_{ij}C_{ij}/N}{\sum_{i,j}w_{ij}(C_{i+}/N)(C_{+j}/N)},\qquad w_{ij}=\frac{(i-j)^2}{16}.
+\end{equation}
+It compares observed ordinal disagreement with disagreement expected from the marginals. The compact implementation uses the equivalent moment expression
+\begin{equation}1-\frac{\operatorname{mean}[(y-\hat y)^2]}{\operatorname{mean}(y^2)+\operatorname{mean}(\hat y^2)-2\operatorname{mean}(y)\operatorname{mean}(\hat y)}.\end{equation}
+The compact point-metric helper returns zero when its expected-disagreement denominator is nonpositive. The weighted bootstrap routine instead produces NaN for an undefined denominator and summarizes only finite draws; their saved counts remain available.
+
+Define any DR as $y\geq1$ and referable DR as $y\geq2$. For either binary target $b$, continuous-score AUC is
+\begin{equation}\operatorname{AUC}=\frac{1}{N_+N_-}\sum_{i:b_i=1}\sum_{j:b_j=0}\left(\mathbf1[r_i>r_j]+\tfrac12\mathbf1[r_i=r_j]\right).
+\end{equation}
+It is undefined when either reference group is absent. The referable prediction is $\hat b=\mathbf1[\hat y\geq2]$, using the frozen ordinal cutoff $t_2$. Its sensitivity and specificity are
+\begin{equation}\operatorname{Sens}=\frac{TP}{TP+FN},\qquad\operatorname{Spec}=\frac{TN}{TN+FP}.\end{equation}
+AUC measures ranking; sensitivity/specificity describe one boundary. Grade-based referability does not include all clinical referral indications. We report accuracy, recall, sensitivity and specificity in percent and QWK/AUC on their original scales.
+\src{src/dr_ml2/evaluate/metrics.py; src/dr_ml2/stats/weighted.py; src/dr_ml2/evaluate/metrics.py:describe_predictions}
+
+\subsection{Confidence intervals and paired inference}
+The locked ITUNE analysis uses 2,000 seed-42 paired bootstrap draws. It samples release-exam clusters with replacement by multinomial cluster multiplicities, processed in bounded batches of 100. The same weights apply to every compared model. Each absolute interval is the 2.5th/97.5th percentile of finite draws. Paired difference intervals subtract metrics within each shared draw. Model, checkpoint, cutoffs and chosen policy stay fixed. These intervals omit training-seed, checkpoint-selection and cutoff-estimation uncertainty.
+
+QWK tests use 2,000 whole-cluster random swaps of model predictions. All images in the same exam swap together. With observed difference $\Delta$, the two-sided Monte Carlo p-value is
+\begin{equation}p=\frac{1+\#\{b:|\Delta^{(b)}|\geq|\Delta|\}}{2001}.
+\end{equation}
+The code includes a $10^{-12}$ comparison tolerance. Holm adjustment covers the original 36 unique ITUNE-versus-baseline comparisons. Duplicate full/restricted panels that have identical content are aliases, not additional tests. For sorted raw p-values, Holm reports the cumulative maximum of $(m-j+1)p_{(j)}$, capped at one, then restores the original order. A pointwise CI above zero does not imply significance after this family correction.
+
+A's Messidor rows retain the EXT exam-cluster intervals. Its restricted DDR/IDRiD rows retain FIX2 intervals. Their point estimates use the same audited cohort and historical A pipeline, but their bootstrap random draws are not ITUNE's shared draws. They are labeled as such. We do not derive an ITUNE--A paired p-value from these marginal summaries.
+
+Historical EXT also reports exact two-sided McNemar tests of \emph{accuracy}. Let $g$ be cases corrected by the candidate and $l$ cases made incorrect relative to Paper. Conditional on $g+l$, the test uses a binomial null with probability one half. Table~\ref{tab:mcnemar} uses complete exams and keeps the original six-test EXT Holm family. Image-wise McNemar tests ignore paired-eye correlation, so older image tests are descriptive. McNemar p-values are not QWK test p-values. The older U image bootstrap is not used as the primary Messidor interval source.
+\src{src/dr_ml2/stats/{cluster,weighted}.py; results/itune_paired.csv; results/ext_primary_mcnemar.json; results/legacy_corrected_metrics.csv}
+
+\subsection{Frozen and descriptive operating points}
+The frozen screening policy uses source-fitted $t_2$. It may improve sensitivity while reducing specificity. For comparison, historical EXT locates empirical target ROC points: maximum sensitivity subject to specificity at least 90\% or 95\%, and maximum specificity subject to sensitivity at least 90\% or 95\%. Scores tied at a cutoff stay together. The ROC is re-optimized in each exam-bootstrap draw. Intervals concern the optimized endpoint; the companion endpoint is its attained full-sample constraint. These points use target labels and are descriptive. They are never inserted into the frozen policy or used to choose an ITUNE candidate.
+\src{src/dr_ml2/stats/operating.py; results/operating_points.csv}

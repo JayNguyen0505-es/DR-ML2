@@ -1,0 +1,27 @@
+\section{Discussion, limitations and conclusion}
+\label{sec:discussion}
+\subsection{What the comparisons establish}
+\textbf{Source validation and external agreement differ.} A/I selected checkpoints using only source validation, and B7/ITUNE use explicit later source partitions. External cohort rankings nevertheless vary. Changes in prevalence, camera characteristics, reference labels and boundary calibration can all affect transfer. This is why the report shows image/exam units, AUC and per-class recall alongside QWK.
+
+\textbf{The comparison is between complete pipelines.} Paper to A changes training data, sampling, augmentation and selection. A to I changes both input size and the selected-row snapshot, starting LR and schedule. I to B7-512 changes resolution, preprocessing, source exclusions, sampling, BN handling, schedule and final calibration. Compact A/I also change loader/pooling behavior. These observations do not isolate the causal effect of resolution, architecture, CBAM, EMA or a particular augmentation.
+
+\textbf{Early checkpoint selection matters.} B7-512 inherits an already task-trained I checkpoint and selects the first completed raw epoch. The extra twelve-epoch history is available, but the results do not demonstrate a benefit from the longer completed schedule. Initialization is part of the model definition; calling B7-512 a fresh Noisy Student fine-tune would conceal its retinal task-training lineage.
+
+\textbf{ITUNE improves the original comparator but does not establish a primary ensemble advantage over B7-512.} The paired tests support ITUNE--Paper on Messidor. They do not support ITUNE--B7-512 on the primary image or exam panel after the registered Holm family. The IDRiD point estimate is lower than historical I. These are reasons to limit the claim, not to change members or cutoffs after reading targets. A valid future comparison would prospectively lock a policy and evaluate an untouched cohort.
+
+\textbf{The mild/no-DR boundary remains weak.} AUC is continuous-score ranking; exact mild recall requires the score to fall between two cutoffs. A higher referable sensitivity need not give better mild recall or preserve specificity. Majority no-DR images dominate accuracy. Confusion matrices make this visible without interpreting a single aggregate metric as success for every class.
+
+\subsection{Limitations}
+\begin{itemize}
+\item \textbf{One training seed.} The completed grader fits use seed 42. Epochs, EMA states, bootstrap draws and different members are not independent training repetitions. Training variance is not estimated; it is not zero.
+\item \textbf{Historical target exposure.} Earlier target outcomes were known before later registered source-only searches. Current dataflow restrictions do not establish pristine prospective validation.
+\item \textbf{Inherited initialization.} B7-512 loads I, which loads A, which loads Stage 1. Source exclusions cannot erase ancestor weights or source-validation reuse. Exact Stage 1 membership and upstream public pretraining identities are not recorded completely.
+\item \textbf{Incomplete historical configuration.} Paper epoch count, batch, chosen epoch and full command are not recorded. Code defaults and README examples are specifications, not recovered logs. The source-cache OpenCV audit also leaves historical replay gaps.
+\item \textbf{Incomplete patient linkage.} EyePACS suffix grouping and release-exam grouping are available. APTOS image-ID folds and FGADR/DDR/IDRiD metadata do not establish patient independence. Repeated visits cannot all be linked.
+\item \textbf{Audit sensitivity.} Confirmed and ambiguous restrictions reduce known risk. Hash/perceptual tests do not prove absence of arbitrary transformed copies or unknown related patients. The restricted panels are sensitivity analyses with unchanged fitting history.
+\item \textbf{Conditional intervals.} Bootstrap uncertainty conditions on the selected weights, cutoffs and policy. It does not include model development or training-seed variation. The published p-values retain larger historical test families.
+\item \textbf{Limited transport evidence.} IDRiD is small and MAPLES uses a different reference convention. No claim of broad superiority, equivalence, clinical benefit or state of the art is established.
+\end{itemize}
+
+\subsection{Conclusion}
+The implemented system is an ordinal-regression grading pipeline with explicit preprocessing, source sampling, checkpoint selection and cutoff fitting. Its B7 lineage is Stage 1 $\to$ A $\to$ I $\to$ B7-512, with a separate Stage 1 $\to$ Paper branch. ITUNE keeps four equally weighted members, including DINOv2, and a source-fitted bootstrap NM decoder. The locked comparisons improve Messidor ordinal agreement over Paper while leaving weak mild recall and cohort-dependent screening trade-offs. The main image panel does not establish an ITUNE gain over B7-512. Reproducibility requires preserving the actual row snapshots, inherited checkpoints and model-specific inference paths, and acknowledging what was not recorded.

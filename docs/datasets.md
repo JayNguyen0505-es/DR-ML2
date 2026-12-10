@@ -1,6 +1,6 @@
 # Dataset access and permissions
 
-No images, labels, case-level predictions, patient identifiers, weights or restricted manifest rows are distributed. `manifests/` contains aggregate counts only. Rebuild manifests locally after obtaining authorized copies. MIT covers this project's code; it does not relicense any dataset, pretrained weights or external library. Terms were checked on9 December 2026; follow the release agreement you accept.
+No raw dataset, case-level labels/predictions, patient identifiers, weights or restricted manifest rows are distributed. The course report includes one requested composite of an APTOS source-training photograph through preprocessing; it contains no external-test image or printed case identifier. This illustrative exception does not relicense the underlying image. `manifests/` contains aggregate counts only. Rebuild manifests locally after obtaining authorized copies. MIT covers this project's code; it does not relicense any dataset, pretrained weights or external library. Terms were checked on9 December 2026; follow the release agreement you accept.
 
 | Dataset | Role and official access | Permission boundary |
 | --- | --- | --- |

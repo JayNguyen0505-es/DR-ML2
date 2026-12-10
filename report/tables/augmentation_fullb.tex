@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{FULLB B7-512 custom augmentation after crop, CLAHE and AREA resize. Randomness is keyed by seed/epoch/occurrence position, not image ID.}
+\label{tab:augfullb}
+\begin{tabular}{p{3.3cm}p{9.2cm}r}
+\toprule
+Operation & Exact arithmetic / range & Probability \\
+\midrule
+Affine warp & Uniform angle $[-180,180]$ degrees; scale $[0.9,1.1]$; independent x/y translations $[-0.03,0.03]$ of side length. Center $(n/2,n/2)$; LINEAR warp, default zero border & 1.0 \\
+Horizontal, then vertical flip & Independent reflection decisions & 0.5 each \\
+Saturation-like adjustment & $L=\operatorname{mean}_{RGB}(x)$; $x\leftarrow L+a(x-L)$, $a\sim U[0.85,1.15]$ & 1.0 \\
+Contrast adjustment & $\mu=$ spatial per-channel mean; $x\leftarrow\mu+a(x-\mu)$, $a\sim U[0.8,1.2]$ & 1.0 \\
+Brightness multiplier & $x\leftarrow\operatorname{clip}(a x,0,1)$, $a\sim U[0.8,1.2]$ & 1.0 \\
+Gamma & $x\leftarrow x^\gamma$, $\gamma\sim U[0.8,1.2]$; then quantize to uint8 & 0.25 \\
+Hue & Add $\operatorname{int}(180u)$ to OpenCV HSV hue, modulo 180; $u\sim U[-0.02,0.02]$ & 1.0 \\
+Gaussian blur & Sigma $U[0.1,1.0]$; kernel inferred from sigma & 0.10 \\
+Downscale/upscale & Intermediate side $\max(1,\operatorname{int}(n a))$, $a\sim U[0.75,1.0]$; default LINEAR resize both ways & 0.15 \\
+JPEG compression & Integer quality sampled by \code{integers(70,101)}, hence 70--100 & 0.15 \\
+Normalize, then tensor & ImageNet statistics; uint8 to FP32 divided by 255 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

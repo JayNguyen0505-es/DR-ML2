@@ -1,0 +1,38 @@
+\section{Reproducibility and implementation index}
+\label{sec:repro}
+\subsection{What is contained in the repository}
+\code{src/dr_ml2/} contains the scoped model, preprocessing, source-manifest, sampling, training, calibration, inference and statistical code. \code{configs/} describes each stage and the immutable ITUNE/member policies. \code{results/} contains aggregate CSV/JSON artifacts, not new training results. \code{docs/source_provenance.json} records source-to-portable file hashes. \code{results/input_provenance.json} binds the completed experiment artifacts. The report-specific implementation snapshot and source-report hashes are in \code{results/report_implementation.json}.
+
+The package preserves forward expressions, objectives, sampling weights, cutoff/tie rules and statistical formulas. Portability edits concern paths/imports, bounded IO, CPU adapters, explicit input checks and resumable boundaries. Historical A/I time-based schedule construction is replaced in the portable entry points by the saved completed schedule. None of the old wall-clock deadlines defines a new reproduction run.
+
+The observed research environment was Python 3.12.3, PyTorch 2.13.0+cu130, timm 1.0.28, NumPy 2.5.2, pandas 3.1.1, SciPy 1.18.0, scikit-learn 1.9.0, Albumentations 2.0.8 and imported OpenCV 4.13.0. See \code{docs/environment.md} and \code{requirements.txt}. This is not a complete recovered original Paper environment lock. A compatible CPU environment can rebuild aggregate tables; a changed runtime does not certify identical network scores.
+
+\subsection{Rebuild this report without images or weights}
+From the repository root, with the report dependencies installed:
+\begin{Verbatim}[fontsize=\small]
+make -C report PYTHON=python3 all
+python3 -B report/verify_numbers.py
+\end{Verbatim}
+The default build recreates tables/charts from committed \code{results/}, compiles with pdfLaTeX/BibTeX, and verifies the artifacts. It uses the existing committed train-image composite; it does not download or inspect an external-test image. The report's numeric cell ledger gives a source JSON pointer or unique CSV row selector, original value, display format and optional prose macro. \code{verify_numbers.py} independently resolves those values, recomputes confusion-derived metrics, checks table/figure inputs, and rejects mismatches. Successful verification records zero mismatches in \code{report/verification.json}.
+
+To rebuild the photographic composite with licensed source data, supply the screened FULLB training manifest and the original A manifest:
+\begin{Verbatim}[fontsize=\small]
+python3 -B report/make_example.py \
+  --manifest /private/path/FULLB_train.csv \
+  --paper-manifest /private/path/A_manifest_orig.csv
+make -C report PYTHON=python3 all
+\end{Verbatim}
+The script intersects APTOS training membership, selects deterministically, and writes only the composite plus aggregate metadata. Raw image paths, identifiers and input hashes stay in ignored \code{artifacts/report/}. No patient photograph is read from an external cohort for this figure. The requested source-training example is included in the course PDF; dataset terms still govern redistribution.
+
+\subsection{Replay computation with authorized data and checkpoints}
+\begin{enumerate}
+\item Obtain source releases and private checkpoints under their terms. Set \code{DR_DATA_ROOT}, \code{DR_WEIGHTS_DIR} and, for historical imports, \code{DR_PROJECT_ROOT}. Do not commit local roots or licensed row lists.
+\item Use \code{scripts/rebuild_manifests.py} for A/Paper folds. Import the exact authorized I snapshot with \code{scripts/prepare_i_manifest.py}; do not substitute the original A selected rows. Use \code{scripts/rebuild_fullb.py} and original audit inputs for FULLB train/Vselect/Vcal grouping.
+\item Build historical A/I caches with \code{scripts/cache.py}. Use \code{train_stage1.py}, \code{train_stage2.py}, \code{train_a.py}, \code{train_i.py}, and \code{train_b7.py} with their corresponding configs. Stage 1/Paper replay is a code-based reproduction specification because historical flags are incomplete.
+\item Score the exact source partitions with \code{scripts/infer.py}, fit B7 standalone cutoffs with \code{calibrate_b7.py}, and preserve member identities. ITUNE \code{calibrate_itune.py} consumes source score matrices and applies nesting. The existing published lock is the reported result; a new fit must not silently replace it.
+\item Apply the locked policy using \code{scripts/ensemble.py}. Evaluate image/exam predictions with \code{evaluate.py} and \code{aggregate_exams.py}. Keep old and new inference pipelines, test families and full/restricted denominators distinct.
+\end{enumerate}
+Full replay requires licensed private inputs and weights. The repository does not distribute them. \code{scripts/check.sh}, \code{scripts/check_results.py} and the synthetic CPU smoke check test packaging and numerical logic; they are not a replication of real-data training.
+
+The report build is CPU-only. Future DGX GPU jobs must use the central \code{workers_dgx/gpu_run.sh} heavy/light queue, memory gate, cgroup cap, allocator fraction and \code{nice -n 10}. Training is heavy; inference is light. DataLoader workers must not exceed six and images must not accumulate in an unbounded RAM cache. Long jobs run detached and write resumable state, an automatic report and a completion marker. None of those GPU operations is needed to build this PDF.
+\src{README.md; docs/{reproduce,environment,checkpoints,validation}.md; scripts/check.sh; report/Makefile; report/{make_tables,make_example,verify_numbers}.py}

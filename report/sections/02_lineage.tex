@@ -1,0 +1,29 @@
+\section{Model lineage at a glance}
+\label{sec:lineage}
+The letters \textbf{A} and \textbf{I} are project workstream labels; they are not architecture names or mathematical variables. \textbf{Paper} means the ICMHI grading comparator, initialized from Stage 1 and fine-tuned on APTOS at 600 pixels. \textbf{FULLB} names a later training/evaluation workstream; its B7 member is called \textbf{B7-512} here. \textbf{ITUNE} is a source-only inference and calibration policy over existing weights.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/lineage.pdf}
+\caption{Weight lineage and final score fusion. Stage 1 branches separately to Paper and A. I inherits A; B7-512 inherits I. ITUNE combines four score streams, including DINOv2 with weight 0.25. There is no weight update during ITUNE.}
+\label{fig:lineage}
+\end{figure}
+\input{tables/lineage_definition}
+\input{tables/training_recipe}
+\input{tables/decoding_tta}
+\FloatBarrier
+
+\subsection{The concrete change at each step}
+\begin{itemize}
+\item \textbf{Stage 1:} initialize the B7 encoder from timm's public Noisy Student weights, add CBAM and a one-output head, then train on EyePACS grades. The original script uses an image-stratified split. Exact historical membership, epoch count, selected epoch and actual batch are not recorded.
+\item \textbf{Paper:} load the Stage 1 checkpoint and fine-tune on APTOS training folds. Fit cutoffs and select the checkpoint using the mean of original, horizontal-flip and vertical-flip validation scores. The locked external comparator uses a single view with those saved cutoffs.
+\item \textbf{A:} load Stage 1 directly, rather than Paper. Add EyePACS and FGADR to APTOS, use source/class-balanced sampling, add domain augmentations, and select using mean source QWK. Train at the same 600-pixel resolution as Paper. Source selection chooses epoch \nval{ASourceepoch}.
+\item \textbf{I:} load A and fine-tune at 768 pixels with a lower starting learning rate and a different selected-row source snapshot. Complete ten epochs; source selection chooses epoch \nval{ISourceepoch}. This is not merely resizing A during inference.
+\item \textbf{B7-512:} load I, use the screened FULLB source partitions, change the input pipeline to AREA resizing, freeze BN statistics, use a full-coverage sampler, compare raw and EMA states, and fit final cutoffs on separate Vcal. The selected state is epoch 1 raw.
+\item \textbf{ITUNE:} average raw I768single, A600single, B7512single and DINO518d4 scores, then apply one source-fitted cutoff vector. I768single and A600single use the compact loader, not the historical external loader.
+\end{itemize}
+
+\subsection{Recorded facts versus reproduction defaults}
+The original ProjectDR2026 scripts and the portable DR-ML2 adapters agree on the main forward path and optimizer logic. Their default/example arguments do not establish how a historical checkpoint was trained. The original Stage 1 parser defaults to batch 32 and ten epochs. The portable example YAML uses batch 8. The original Stage 2 parser defaults to twenty epochs, while its README gives a fifteen-epoch example. The actual saved Paper run's epoch count, batch and chosen epoch are \textbf{not recorded}. We do not pick one of those examples and call it the historical run.
+
+A/I saved job configurations record their completed schedules. FULLB's saved fit overrides older recipe placeholders: B7-512 planned thirteen epochs and completed twelve under its amendment. Replaying the current patience rule alone does not reconstruct the earlier manual/amended completion history. The first selected epoch remains the reported result.
+\src{configs/{stage1,stage2,a,i,b7}.yaml; src/dr_ml2/train/{paper_stage1,paper_stage2,run,fullb}.py; results/report_implementation.json}

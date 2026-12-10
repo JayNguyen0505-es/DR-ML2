@@ -1,0 +1,65 @@
+\section{Data, splits and allowed uses}
+\label{sec:data}
+\subsection{Datasets and label sources}
+\input{tables/data_inventory}
+\begin{itemize}
+\item \textbf{EyePACS 2015:} use the competition training grade CSV, \code{trainLabels.csv}, and color fundus images. The grade field is \code{level}. It supplies Stage 1 and later source training. Exact historical Stage 1 membership is not recorded. Its script specifies a seed-42, stratified 90/10 image split; it does not group left and right eyes by patient.
+\item \textbf{APTOS 2019:} use \code{train.csv}, with fields \code{id_code} and \code{diagnosis}. The saved five-fold assignment uses \code{StratifiedGroupKFold}, shuffle enabled, seed 42, with image ID as group. Fold 0 is validation and the other folds train Paper/A/I. An image-ID group is not verified patient linkage. Two different IDs from the same patient are not protected by that rule.
+\item \textbf{FGADR Seg-set:} use \code{DR_Seg_Grading_Label.csv} for image-level grades~\cite{zhou2021fgadr}. The presence of segmentation annotations does not mean they are used. The grading path reads no lesion mask. A uses a grade-stratified 85/15 image split, seed 42, because the available specialist lists cover only lesion-positive images. Complete patient linkage is not recorded.
+\item \textbf{Messidor-2:} use the release's left/right pairing table and Google Brain's Krause-protocol adjudicated five-point ICDR grades~\cite{krause2018grading,messidorrelease}. These are not original MESSIDOR grades, Iowa grades, or MAPLES diagnoses. DME labels are not part of the endpoint. The adjudicated reference and pairing table are joined by exact image stem.
+\item \textbf{DDR:} use the official grading test~\cite{li2019ddr}. Its \nval{auditddr_official_rows} rows include \nval{auditddr_ungradable} grade-5 ungradable images, which are excluded. The historical gradable panel has \nval{auditddr_historical_gradable} images. The main ITUNE comparison uses \nval{auditddr_common_restricted} after confirmed plus ambiguous audit restrictions. The confirmed-only sensitivity has \nval{auditddr_confirmed_only}; it is a different panel.
+\item \textbf{IDRiD:} use the official Part B grading test~\cite{porwal2020idrid}. The release has \nval{auditidrid_official} images; the common restricted comparison has \nval{auditidrid_common_restricted}. Do not substitute the full-release denominator for the restricted one.
+\item \textbf{MAPLES-DR (optional):} use the released Canadian published diagnoses for a protocol-shift sensitivity~\cite{lepetitaimon2024maples}. No MAPLES images, masks or labels enter this report's grading training, selection or calibration. The official test is contained within the pooled cohort.
+\end{itemize}
+
+\subsection{A, I and FULLB do not use identical row lists}
+Table~\ref{tab:sourcecounts} preserves all three recorded source snapshots. A's original selected rows comprise \nval{totalAtrain} training images and \nval{totalAval} validation images. EyePACS selection keeps all training grades above zero and an equal-size random sample of grade zero, plus the complete validation split. Its split keeps the documented EyePACS patient prefix together. APTOS and FGADR use the splits above.
+
+I's later selected-row snapshot has \nval{totalItrain} training and \nval{totalIval} validation images. In particular, EyePACS has \nval{totalIEyetrain}/\nval{totalIEyeval} training/validation rows. The reduction relative to original A is recorded; a complete historical rationale for every changed selection is \textbf{not recorded}. The I report acknowledges the discrepancy. Import the authorized I snapshot for exact reproduction. Rebuilding A and relabeling it as I would change the experiment.
+
+FULLB starts from eligible source rows before A's EyePACS subsampling. It removes confirmed/ambiguous source matches and their related EyePACS patient rows. It unions documented patient keys and exactly equal saved perceptual signatures. It removes training groups touching validation groups. Validation groups are assigned to Vselect or Vcal by the first eight hex digits of SHA256(\code{42/group}), modulo ten: values below seven go to Vselect. The saved partitions contain \nval{totalFULLBtrain} training, \nval{totalFULLBselect} Vselect and \nval{totalFULLBcal} Vcal images. They are disjoint under those recorded group keys. APTOS/FGADR grouping still cannot recover unavailable patient identities.
+
+ITUNE uses the same Vcal and removes pilot groups from the Vselect evaluation, leaving \nval{totalITUNEselect} images. Pilot patients are kept together. The pilot collects at least the requested 32 images per source/split by whole groups; it can exceed that number in principle. In this saved run there are 32 per source in each pilot split. The pilot Vcal rows remain available for final calibration; they are not external evaluation cases.
+\src{src/dr_ml2/data/{manifests,fullb_manifests}.py; configs/fullb_manifests.yaml; results/report_implementation.json; manifests/aggregate_counts.csv}
+
+\subsection{Usage matrix}
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Allowed dataflow for the scoped completed pipelines. A check mark means the split was used for that operation, not that the split is a prospective independent holdout. Historical Stage 1 membership is unresolved.}
+\label{tab:usage}
+\begin{tabular}{p{4.8cm}*{6}{>{\centering\arraybackslash}p{1.55cm}}}
+\toprule
+Dataset/split & Stage 1 train & A/I/B7 train & Checkpoint selection & Cutoff fitting & ITUNE ensemble selection & External test \\
+\midrule
+EyePACS Stage 1 script train & \yes & \no & \no & \no & \no & \no \\
+EyePACS Stage 1 script validation & \no & \no & \yes & \yes & \no & \no \\
+APTOS folds 1--4 (Paper also trains here) & \no & \yes & \no & \no & \no & \no \\
+APTOS fold 0 (Paper/A/I validation) & \no & \no & \yes & \yes & \no & \no \\
+EyePACS A/I selected training & \no & \yes & \no & \no & \no & \no \\
+EyePACS A/I validation & \no & \no & \yes & \yes & \no & \no \\
+FGADR A/I training & \no & \yes & \no & \no & \no & \no \\
+FGADR A/I validation & \no & \no & \yes & \yes & \no & \no \\
+FULLB source train (all three sources) & \no & \yes & \no & \no & \no & \no \\
+FULLB Vselect, including pilot & \no & \no & \yes & \no & \yes\ (pilot) & \no \\
+ITUNE nonpilot Vselect & \no & \no & \no & \no & \yes\ (rank) & \no \\
+FULLB Vcal / ITUNE Vcal & \no & \no & \no & \yes & \yes\ (fit) & \no \\
+ITUNE source pilot select/cal & \no & \no & \no & \yes\ (pilot cal) & \yes\ (admit) & \no \\
+Messidor-2 audited images / complete exams & \no & \no & \no & \no & \no & \yes \\
+DDR official test, restricted & \no & \no & \no & \no & \no & \yes \\
+IDRiD official test, restricted & \no & \no & \no & \no & \no & \yes \\
+MAPLES published pooled / official test & \no & \no & \no & \no & \no & \yes \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.98\linewidth}\footnotesize Rows describe overlapping releases at different stages, not additive disjoint datasets. Stage 1 images may overlap later EyePACS validation through initialization. The requested column set omits Paper weight training; its only fine-tuning data are APTOS folds 1--4. ITUNE's ensemble column distinguishes pilot admission, Vcal parameter fitting and Vselect ranking. The target-derived ROC points are descriptive evaluation summaries, not fitted deployment cutoffs.\end{minipage}
+\end{table}
+\FloatBarrier
+
+\subsection{Exclusions and leakage audit}
+The primary Messidor-2 panel retains \nval{auditretained_images} of \nval{auditmessidor_release} release eyes. It excludes \nval{auditungradable} ungradable images, \nval{auditmaples_ids} direct MAPLES IDs and \nval{auditpotential_renamed_copies} potential renamed copies. The retained eyes form \nval{auditretained_exams} release exams: \nval{auditcomplete_exams} complete bilateral exams and \nval{auditsingleton_eyes} singleton eyes. Singleton eyes enter the image panel only. The optional larger Messidor companion contains overlap-related exclusions and is not independent replication; it is not used for the main tables.
+
+The audit uses byte hashes, decoded-pixel hashes, perceptual signatures and candidate geometric comparisons. ``Ambiguous'' means suspected overlap, not a confirmed duplicate. FULLB excludes both confirmed and ambiguous source flags and closes affected EyePACS patients. The strict LEAK3 initialization check nevertheless \textbf{fails}: actual B7-512 starts from task-trained I, then A and Stage 1, rather than a fresh public non-retinal initializer. Exact historical Stage 1 membership is not recoverable. Excluding evaluation rows cannot unlearn inherited exposure.
+
+LEAK3's lock/calibration check was pending at its audit snapshot. Later FULLB finalization and ITUNE supply the completed source locks and numeric checks. Completion of those artifacts resolves the missing-file status; it does not reverse the initialization limitation. Historical target outcomes had already been reviewed before the later source-only registered searches. Nested ITUNE controls the new calibration/policy search, not all prior human choices or historical source-validation reuse.
+
+AUDIT2 also found mixed OpenCV provenance in several sampled historical A/I source-cache files. Some matched OpenCV 5 rather than the nominal 4.13 replay by at most one intensity level. A complete historical cache/threshold impact is \textbf{not recorded}. Verified external FP32 score replay and that cache limitation are separate facts. Finite duplicate detection cannot certify arbitrary crops, unknown repeated visits, full patient independence, or upstream pretraining identity.
+\src{docs/leakage_audit.md; docs/limitations.md; results/input_provenance.json; project reports/LEAK3.md and reports/AUDIT2.md (hashes in results/report_implementation.json)}

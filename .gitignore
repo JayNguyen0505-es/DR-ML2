@@ -26,3 +26,8 @@ artifacts/
 *.tar*
 *.log
 .DS_Store
+/report/*.aux
+/report/*.bbl
+/report/*.blg
+/report/*.out
+/report/*.toc

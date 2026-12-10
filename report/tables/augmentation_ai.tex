@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{A/I augmentation on the preprocessed cache. Output is 600 pixels for A and 768 for I. The listed order is the code order.}
+\label{tab:augai}
+\begin{tabular}{p{3.3cm}p{9.2cm}r}
+\toprule
+Operation & Arguments / range & Probability \\
+\midrule
+Random resized crop & Area fraction $[0.8,1.0]$; model-sized output & 1.0 \\
+Horizontal flip & No vertical-flip transform in this list & 0.5 \\
+Rotation & $[-30,30]$ degrees & 0.5 \\
+Stronger color jitter & Brightness/contrast/saturation 0.3; hue 0.12 & 0.6 \\
+Random gamma & \code{gamma_limit=(70,140)}, equivalent exponent range $[0.7,1.4]$ & 0.35 \\
+Gaussian blur & \code{blur_limit=(3,7)}; sigma not explicitly set (pinned default $[0.5,3.0]$) & 0.2 \\
+Downscale/upscale & Scale $[0.5,1.0]$; AREA down, LINEAR up & 0.3 \\
+JPEG compression & Integer quality range 40--95 & 0.25 \\
+Normalize, then tensor & ImageNet channel statistics & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,71 @@
+\section{Results}
+\label{sec:results}
+\subsection{Main external grading and screening}
+Tables~\ref{tab:grading} and \ref{tab:screening} use the same four cohorts for all five models. The main Messidor image/exam denominators are \nval{auditretained_images}/\nval{auditcomplete_exams}. DDR/IDRiD use the common restricted \nval{auditddr_common_restricted}/\nval{auditidrid_common_restricted}, not the older full-release panels. A is the historical A pipeline; it is not the compact A600single member.
+
+On Messidor images, QWK increases from Paper's \nval{MImgPaperqwk} to A's \nval{MImgAqwk}, I's \nval{MImgIqwk} and B7-512's \nval{MImgB7512qwk}. ITUNE reaches \nval{MImgITUNEqwk}. Its exact-grade accuracy is \nval{MImgITUNEaccuracy}\%, but mild recall is only \nval{MImgITUNEmild}\%. Higher overall agreement does not solve the mild/no-DR boundary.
+
+The complete-exam ITUNE QWK is \nval{MExamITUNEqwk}. Its frozen referable sensitivity/specificity is \nval{MExamITUNEreferable_sensitivity}\%/\nval{MExamITUNEreferable_specificity}\%, compared with Paper's \nval{MExamPaperreferable_sensitivity}\%/\nval{MExamPaperreferable_specificity}\%. The sensitivity gain accompanies reduced specificity. These are grade-based frozen transfer points, not evidence of a complete screening program's clinical utility.
+
+On restricted DDR, ITUNE has QWK \nval{DDRITUNEqwk}; on restricted IDRiD, it has \nval{IDRiDITUNEqwk}, compared with Paper's \nval{IDRiDPaperqwk} and I's \nval{IDRiDIqwk}. IDRiD does not support a general improvement over Paper. Its small mild-grade support also produces wide recall intervals.
+\input{tables/main_grading}
+\input{tables/main_screening}
+\FloatBarrier
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/qwk_cohorts.pdf}
+\caption{QWK across the four main cohorts. Bars use the exact main-table point estimates; whiskers retain each archived pointwise 95\% CI. A's intervals come from the historical EXT/FIX2 runs. Marginal CI overlap is not the paired significance test.}
+\label{fig:qwk}
+\end{figure}
+\FloatBarrier
+
+\subsection{Paired tests and the size of the ensemble gain}
+The locked paired analysis supports ITUNE versus Paper on audited Messidor images: $\Delta$QWK \nval{MImgPaperdelta_qwk}, 95\% CI [\nval{MImgPaperdelta_qwk_lo}, \nval{MImgPaperdelta_qwk_hi}], Holm p=\nval{MImgPaperholm_p}. The complete-exam contrast is \nval{MExamPaperdelta_qwk}, CI [\nval{MExamPaperdelta_qwk_lo}, \nval{MExamPaperdelta_qwk_hi}].
+
+The primary image contrast against B7-512 is much smaller: \nval{MImgB7delta_qwk}, CI [\nval{MImgB7delta_qwk_lo}, \nval{MImgB7delta_qwk_hi}], Holm p=\nval{MImgB7holm_p}. The exam contrast is \nval{MExamB7delta_qwk}, CI [\nval{MExamB7delta_qwk_lo}, \nval{MExamB7delta_qwk_hi}]. Neither establishes an improvement over B7-512 on Messidor. Nonsignificance does not establish equivalence.
+
+ITUNE versus historical I has a positive pointwise image CI, but Holm p=\nval{MImgIholm_p}; it does not pass the original family correction. Restricted DDR supports ITUNE versus B7-512, while IDRiD does not show a supported gain. We retain the policy even where it is worse. These panels were not used to choose a replacement policy.
+\input{tables/paired}
+\input{tables/mcnemar}
+\FloatBarrier
+
+\subsection{Confusions and class-specific recall}
+Figure~\ref{fig:confusion} displays all five Messidor image confusion matrices, with exact counts in each cell. Color is row-normalized so the majority grade does not hide weak minority recall. Figure~\ref{fig:recall} shows the same row-recall values. Both are calculated from the saved matrices, not digitized from old plots.
+
+Paper often sends true mild cases to grade 0. Newer pipelines reduce some undercalling, but their false-positive and other boundary errors differ. B7-512 has higher observed mild recall than ITUNE on the main image panel, despite ITUNE's slightly higher total QWK. Severe-grade support is also small. An aggregate ordinal score cannot replace per-class inspection.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/confusion_messidor.pdf}
+\caption{Audited Messidor-2 image confusion matrices. Rows are reference grade; columns are predicted grade. Numbers are image counts and blue intensity is within-row proportion.}
+\label{fig:confusion}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/class_recall.pdf}
+\caption{Per-grade recall on audited Messidor-2 images. Values are read from the same confusion matrices as Figure~\ref{fig:confusion}. No classwise CI or training-seed variance is implied by these bars.}
+\label{fig:recall}
+\end{figure}
+\FloatBarrier
+
+\subsection{Operating points}
+Table~\ref{tab:frozen} gives frozen source-derived exam screening cutoffs, counts and operating points. Table~\ref{tab:roc} shows historical descriptive target ROC endpoints. The two tables answer different questions. At an empirical high-specificity constraint, the ordering can differ from the ordering at the transferred ordinal cutoff. The descriptive ROC thresholds use target labels; they are not validated deployment thresholds, and no ITUNE ROC policy was re-selected.
+\input{tables/frozen_exam}
+\input{tables/operating}
+\FloatBarrier
+
+\subsection{Source selection and compact member diagnostics}
+Table~\ref{tab:sourceqwk} and Figure~\ref{fig:history} show source selection quantities. A/I use fitted pooled-source cutoffs and their own validation snapshots. B7 uses fixed half-integer cutoffs for checkpoint ranking. ITUNE nesting estimates a policy-selection procedure over existing scores. These QWK values are not directly interchangeable validation experiments.
+
+The recorded B7 training selected epoch 1 raw even though twelve epochs completed. This supports reporting the early selected checkpoint. It does not prove that longer training helped, that later training is always harmful, or that the source criterion identifies the best external model.
+
+Table~\ref{tab:compact} reports compact A/I diagnostics separately. Historical I and compact I768single have different preprocessing/pooling/cutoff paths. Their external differences cannot be assigned entirely to a new cutoff fit, interpolation, precision or resolution. No new I weights were trained for the compact re-evaluation.
+\input{tables/source_selection}
+\input{tables/compact}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/source_history.pdf}
+\caption{Recorded source checkpoint histories. Circles identify A/I epochs; the outlined point marks their selected checkpoint. The B7 panel shows raw/EMA fixed-cutoff source mean QWK. Vertical scales are chosen for each source experiment; the panels are not a causal ablation.}
+\label{fig:history}
+\end{figure}
+\FloatBarrier
+
+\subsection{Reported Kaggle private-test result}
+The original Paper manuscript reports Kaggle private-test QWK \textbf{\nval{KaggleQWK}}. We preserve it as a \emph{reported} competition result. It is not recomputed in this repository. The private labels, submission receipt, exact private-test denominator, submission-time decoding/TTA settings and additional private-test metrics are \textbf{not recorded} in the scoped artifacts. We do not infer accuracy, a confusion matrix or confidence intervals for that private test. It is not a matched estimate on audited Messidor, DDR or IDRiD.
+\src{results/report_implementation.json:kaggle_reported; source manuscript original_icmhi.tex (hash in source_artifacts)}

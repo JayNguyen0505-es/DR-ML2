@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Training implementation. All weight training uses AdamW and Smooth L1. Batch is microbatch $\times$ accumulation. Code settings for Stage 1/Paper are not recovered execution logs.}
+\label{tab:recipe}
+\begin{tabular}{p{1.1cm}p{2.1cm}p{2.5cm}p{3.0cm}p{2.7cm}p{2.8cm}}
+\toprule
+Stage & Epochs & Batch & LR / weight decay & Schedule & Precision \\
+\midrule
+Stage 1 & not recorded; code default 10 & not recorded; original default 32 & 0.0001 / 1e-05 & Constant LR; no scheduler in code & FP32 (code) \\
+Paper & not recorded; code default 20 & not recorded; original default 16 & 2e-05 / 1e-05 & Epoch cosine to $10^{-6}$ & FP16 autocast with GradScaler (code) \\
+A & 6 completed & 8$\times$2 = 16 & 2e-05 / 1e-05 & Update cosine to 1e-06 & BF16 autocast; FP32 loss \\
+I & 10 completed & 8$\times$2 = 16 & 1e-05 / 1e-05 & Update cosine to 1e-06 & BF16 autocast; FP32 loss \\
+B7-512 & 13 planned / 12 completed & 8 $\times$ 4 = 32 & 2e-05 backbone; 0.0002 head / 0.0001 & 10\% warmup; cosine to $10^{-6}$ & BF16; FP32 residual/head safeguards \\
+DINOv2 member & 20 completed & 16 $\times$ 2 = 32 & 0.0001 backbone; 0.001 head / 0.05 & 10\% warmup; cosine to $10^{-6}$ & BF16; FP32 head safeguards \\
+ITUNE & No weight updates & FP32 batch 1 per view & Not applicable & Source calibration only & FP32 locked inference \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.98\linewidth}\footnotesize Stage 1 original batch default is 32; portable YAML uses 8. Paper original epoch default is 20; original README gives a 15-epoch example. Neither proves the saved checkpoint\textquotesingle s invocation. Actual historical epochs/batch are not recorded. A/I activation checkpointing is enabled. B7-512 uses frozen BN statistics and selects raw versus EMA on Vselect. ITUNE averages member scores before ordinal decoding.\end{minipage}
+\end{table}

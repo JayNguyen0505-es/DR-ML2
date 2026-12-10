@@ -11,6 +11,6 @@
 - Restricted cohorts address observed/ambiguous overlap, not inherited exposure. Full and restricted denominators cannot be mixed.
 - Frozen screening sensitivity can improve while specificity falls. Target-derived ROC operating points are descriptive and unsuitable as validated deployment cutoffs.
 - No clinical benefit, general superiority, seed robustness, equivalence or state-of-the-art claim follows from these tables.
-- No data or weights are distributed. Exact reruns require authorized downloads, the original audit/source snapshot, licensed private checkpoints and the recorded software/precision paths. CPU smoke tests exercise plumbing; they do not replace full network or training reproduction.
+- No raw datasets or weights are distributed. The course report contains a requested APTOS training-image preprocessing composite, governed by the source terms. Exact reruns require authorized downloads, the original audit/source snapshot, licensed private checkpoints and the recorded software/precision paths. CPU smoke tests exercise plumbing; they do not replace full network or training reproduction.
 
 The A and I selected-row snapshots differ (25,812 vs 19,625 total). Rebuilding A's original sampling pool does not recover I's later cache-based selection. Exact I replay needs its archived manifest; the selection-change history is not inferred or repaired retrospectively.

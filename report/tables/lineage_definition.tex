@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Model names from scratch. Resolution is the square input side. Solid arrows in Figure~\ref{fig:lineage} denote weight inheritance.}
+\label{tab:lineage}
+\begin{tabular}{p{1.7cm}p{3.3cm}p{3.5cm}p{1.3cm}p{4.4cm}}
+\toprule
+Name & Initialization & Training / fitting data & Pixels & Selection \\
+\midrule
+Stage 1 & Public timm Noisy Student encoder; new CBAM/head & EyePACS only & 600 & Source-validation QWK; historical epoch not recorded \\
+Paper (ICMHI) & Stage 1 checkpoint & APTOS train folds & 600 & APTOS fold 0, three-view QWK; epoch not recorded \\
+A (workstream A) & Stage 1, independently of Paper & EyePACS + APTOS + FGADR & 600 & Mean source QWK; epoch 6 \\
+I (workstream I) & A epoch 6 & Later source snapshot (same three datasets) & 768 & Mean source QWK; epoch 5 \\
+B7-512 (FULLB) & I epoch 5 & Screened three-source FULLB train & 512 & Vselect fixed-cutoff mean QWK, then ref. AUC; epoch 1 raw \\
+DINOv2 member & Public DINOv2 ViT-B/14; new scalar head & Screened three-source FULLB train & 518 & Vselect; epoch 1 EMA; existing ITUNE member \\
+ITUNE & Existing A/I/B7-512/DINOv2 weights & Vcal fits policy; nonpilot Vselect ranks it & 600/768/\allowbreak512/518 & Nested source search; mean::bootstrap\_nm \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -16,3 +16,5 @@ Messidor audited1,534 images/691 complete exams is primary. ITUNE restricted DDR
 Run `python scripts/check_results.py` to verify aggregate confusion totals, accuracy, QWK and CSV/JSON consistency. It requires no datasets or weights. Published p-values, CIs and test-family metadata are archived facts; a fresh evaluator invocation defines its own explicitly stated family.
 
 Holm-adjusted p-values are reproduced exactly from the original locked analysis, whose correction family also contained additional panels that are outside the scope of this repository; they are therefore conservative for the panels reported here.
+
+The course report also uses `report_implementation.json` (code/config trace, aggregate source counts and original evidence hashes), `report_a_restricted_confusion.json` (A-only aggregate matrices from matching FIX2 restricted scores), and `report_example_metadata.json` (aggregate parameters/dimensions for the requested APTOS training-image illustration; no case identity). These exports add no training or external inference. See [`report/README.md`](../report/README.md) for the report build and independent number verifier.

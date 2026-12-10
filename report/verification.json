@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "checks": 4037,
+  "mismatches": 0,
+  "failures": [],
+  "numeric_cells": 1071,
+  "main_rows": 20,
+  "scope": "Aggregate arithmetic, source/format equality, frozen policies, table/plot/PDF display; no new inference or private-score bootstrap replay."
+}

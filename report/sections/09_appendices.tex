@@ -1,0 +1,63 @@
+\section{Complete source grade counts}
+The original A selected snapshot, later I snapshot and screened FULLB partitions are listed separately. Their totals must not be added across stages: most images recur in the lineage. Stage 1's exact historical per-grade split is \textbf{not recorded}; Table~\ref{tab:inventory} gives the official EyePACS source pool, not a certified reconstruction of historical Stage 1 membership.
+{\small\input{tables/source_counts}}
+\clearpage
+
+\section{Optional published-label MAPLES protocol shift}
+\label{sec:maples}
+MAPLES published diagnoses use Canadian tele-retina criteria~\cite{lepetitaimon2024maples}. Sharing severity names does not make them a clinically adjudicated case-level ICDR crosswalk. The pooled cohort contains the official test subset. Both are evaluation-only here. No target calibration, mask-derived grade reference or lesion analysis is introduced into this course report.
+
+Table~\ref{tab:maples} shows that pooled published-label QWK favors Paper. This conflicts with a blanket claim that newer pipelines improve every dataset. The table is an optional protocol-shift sensitivity, not an independent replication or a reason to re-select ITUNE. A retains the historical EXT pipeline and its archived intervals; other rows retain the locked ITUNE evaluator. Missing classes and few grade-zero cases limit binary metrics, particularly on the official test.
+\input{tables/maples}
+\FloatBarrier
+\clearpage
+
+\section{Claim-to-code trace index}
+\label{sec:trace}
+Paths below are relative to the repository root. Functions identify executable details; the associated code hashes are recorded in \code{results/report_implementation.json:code_trace}. This is the preferred starting point when checking exactly what was implemented. The source research paths and hashes are in \code{docs/source_provenance.json}; report evidence hashes include the required U/EXT/A/I/FULLB/FULLB\_FIN/ITUNE/LEAK3/AUDIT2 reports.
+
+{\small
+\begin{longtable}{p{3.6cm}p{7.1cm}p{4.2cm}}
+\caption{Implementation claims and executable locations.}\label{tab:trace}\\
+\toprule Claim & File & Function / object \\
+\midrule\endfirsthead
+\toprule Claim & File & Function / object \\
+\midrule\endhead
+B7/CBAM/head & \path{src/dr_ml2/models/paper.py} & \code{APTOSModel}, \code{CBAM}, channel/spatial modules \\
+Compact pooling, FP32 hooks & \path{src/dr_ml2/models/compact.py}; \path{src/dr_ml2/models/precision.py} & \code{B7.forward}, \code{create}, \code{head32} \\
+Original crop, CLAHE & \path{src/dr_ml2/preprocessing.py} & \code{crop_image_from_gray}, \code{apply_clahe} \\
+A/I cache pipeline & \path{src/dr_ml2/data/cache.py} & \code{build} \\
+Compact crop, resize and augmentation & \path{src/dr_ml2/data/compact.py} & \code{crop}, \code{Images.__getitem__}, \code{views} \\
+Stage 1 split/optimizer & \path{src/dr_ml2/train/paper_stage1.py} & \code{run} \\
+Paper augmentation/TTA & \path{src/dr_ml2/train/paper_stage2.py} & \code{get_train_transforms}, \code{validate_with_tta} \\
+A/I sampling and NM & \path{src/dr_ml2/train/multisource.py}; \path{src/dr_ml2/train/progressive.py} & \code{draw}, \code{fit_thresholds}, \code{train_batches} \\
+A/I optimizer schedule/resume & \path{src/dr_ml2/train/run.py} & \code{run_multisource} \\
+FULLB optimizer/BN/EMA & \path{src/dr_ml2/train/fullb.py} & \code{run}, \code{EMA.update} \\
+FULLB committed sampling & \path{src/dr_ml2/data/sampling.py} & \code{EpochSampler} \\
+Source exclusions/groups & \path{src/dr_ml2/data/fullb_manifests.py} & \code{build} \\
+A splits and pilot removal & \path{src/dr_ml2/data/manifests.py} & \code{build_a}, \code{aptos_folds}, \code{prepare_itune} \\
+FULLB Vcal cutoff search & \path{src/dr_ml2/evaluate/metrics.py} & \code{fit_cutoffs}, \code{ranking} \\
+Paper NM rounder & \path{src/dr_ml2/calibrate/paper_rounder.py} & \code{OptimizedRounder} \\
+ITUNE candidate family & \path{src/dr_ml2/calibrate/itune.py} & \code{candidates}, \code{weights}, \code{fit_decoder} \\
+ITUNE nesting and lock & \path{src/dr_ml2/calibrate/selection.py} & \code{select} \\
+Patient/fold keys & \path{src/dr_ml2/runtime.py} & \code{group_keys}, \code{fold} \\
+FP32 historical/compact inference & \path{src/dr_ml2/evaluate/infer.py} & \code{Historical}, \code{run} \\
+Worse-eye exam aggregation & \path{src/dr_ml2/evaluate/exams.py} & \code{aggregate_exams} \\
+Cluster bootstrap/QWK swaps & \path{src/dr_ml2/stats/cluster.py} & \code{bootstrap}, \code{permutation} \\
+Metric arithmetic / Holm & \path{src/dr_ml2/stats/weighted.py} & \code{evaluate}, \code{auc}, \code{qwk}, \code{holm} \\
+Descriptive ROC & \path{src/dr_ml2/stats/operating.py} & \code{operating_points} \\
+\bottomrule
+\end{longtable}}
+
+\textbf{Admission provenance.} The original ITUNE pilot/time gate is in project \code{ITUNE/source.py:admit}. The portable package retains the frozen admission record and stream set rather than repeating a wall-clock gate against a new deadline. Its scoped snapshot is in \code{results/report_implementation.json:itune_admission}. The portable nested selector implements the forty admitted policies.
+
+\textbf{Original code provenance.} Stage 1/2/default arguments and APTOS fold logic were checked against ProjectDR2026 \code{src/training/{train_stage1,train_stage2,model,augmentation}.py}, \code{src/data/create_folds.py} and its README. Only hashes and relevant aggregate/default facts are added to the report snapshot. Full historical invocations and Stage 1 membership remain \textbf{not recorded}.
+
+\section{Result provenance and verification boundaries}
+\begin{itemize}
+\item \code{results/itune_locked.json} is the canonical main ITUNE/Paper/I/B7 result artifact. \code{itune_paired.csv} preserves the paired QWK tests and family. It includes additional sensitivity panels, which remain part of the original multiplicity correction even when not printed here.
+\item \code{results/ext_primary_historical.json} supplies historical A Messidor metrics, matrices and original descriptive ROC data. \code{results/legacy_corrected_metrics.csv} supplies restricted A DDR/IDRiD metrics; \code{report_a_restricted_confusion.json} adds aggregate A matrices from the matching corrected scores, without distributing case IDs.
+\item \code{results/b7_members_fullb.json} supplies compact B7/A/I diagnostics. These are never substituted for the historical comparator rows.
+\item \code{report/tables/cell_provenance.json} records numeric source locations. \code{main_values.csv} is the machine-readable main table. \code{figure_values.json} contains its confusion/recall inputs. \code{build_manifest.json} fingerprints results and table/chart outputs.
+\item \code{report/verify_numbers.py} checks source-linked displays and independently recomputes count-derived metrics. It verifies recorded intervals against the archived artifacts; it does not recreate bootstrap intervals from private patient-level scores. It cannot validate unknown historical facts or convert scientific limitations into successful checks.
+\end{itemize}

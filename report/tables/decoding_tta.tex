@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Cutoff sources, views and EMA. NM means Nelder--Mead QWK optimization. The B7-512 cutoff optimizer is a different recorded algorithm.}
+\label{tab:tta}
+\begin{tabular}{p{1.2cm}p{5.4cm}p{5.4cm}p{2.2cm}}
+\toprule
+Pipeline & Cutoff source / algorithm & Test-time augmentation (TTA) & EMA \\
+\midrule
+Stage 1 & Same EyePACS validation split as checkpoint selection; NM & Single view in code & Not recorded \\
+Paper & APTOS fold 0, mean of original/H/V scores; NM & Three views for source selection; single view for locked external & No EMA in code \\
+A & Pooled three-source validation; NM & Single view for source and locked external & No EMA \\
+I & Pooled I-snapshot validation; NM & Single view for source and locked external & No EMA \\
+B7-512 & Separate FULLB Vcal; exact coordinate QWK search & Single; D4 rejected unless source gain $\geq0.002$ & Raw/EMA tested; raw selected \\
+DINOv2 member & Raw scores enter ITUNE, which has its own Vcal decoder & Eight D4 views; source-selected before ITUNE & Epoch 1 EMA selected \\
+ITUNE & Vcal: average of 16 source-stratified patient-bootstrap NM vectors & A/I/B7 single; DINOv2 eight D4 views & Uses fixed member checkpoints \\
+\bottomrule
+\end{tabular}
+\end{table}

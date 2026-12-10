@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Descriptive target-derived exam ROC points (historical EXT). The interval belongs to the optimized endpoint named in the rule.}
+\label{tab:roc}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Empirical rule & Cutoff & Sens. (\%) & Spec. (\%) & Endpoint 95\% CI \\
+\midrule
+Paper & Sens. at $\geq$90\% spec. & 0.5763 & 86.2 & 90.5 & [80.7, 91.4] \\
+Paper & Sens. at $\geq$95\% spec. & 0.7685 & 84.5 & 95.7 & [76.5, 89.8] \\
+Paper & Spec. at $\geq$90\% sens. & 0.2877 & 90.2 & 79.3 & [72.6, 93.9] \\
+Paper & Spec. at $\geq$95\% sens. & 0.1149 & 95.4 & 71.4 & [60.1, 80.4] \\
+A & Sens. at $\geq$90\% spec. & 1.1761 & 89.7 & 90.3 & [81.9, 94.0] \\
+A & Sens. at $\geq$95\% spec. & 1.4279 & 75.3 & 95.6 & [65.9, 84.3] \\
+A & Spec. at $\geq$90\% sens. & 1.1548 & 90.2 & 89.9 & [82.3, 93.2] \\
+A & Spec. at $\geq$95\% sens. & 0.8453 & 95.4 & 78.7 & [68.3, 88.3] \\
+I & Sens. at $\geq$90\% spec. & 1.2158 & 89.7 & 90.1 & [83.7, 94.9] \\
+I & Sens. at $\geq$95\% spec. & 1.3932 & 78.7 & 95.2 & [68.2, 88.3] \\
+I & Spec. at $\geq$90\% sens. & 1.1914 & 90.2 & 89.4 & [85.2, 94.1] \\
+I & Spec. at $\geq$95\% sens. & 1.0702 & 95.4 & 85.3 & [77.1, 89.9] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.98\linewidth}\footnotesize Each bootstrap draw re-optimizes the target ROC. These thresholds use Messidor labels and are never substituted for the frozen source cutoffs. No ITUNE ROC re-selection was performed.\end{minipage}
+\end{table}

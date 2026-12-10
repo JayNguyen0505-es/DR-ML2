@@ -1,0 +1,126 @@
+\section{Implemented method}
+\label{sec:methods}
+\subsection{Preprocessing: exact order and model differences}
+For a non-augmented historical A/I-style view, the operations are:
+\begin{enumerate}
+\item Decode with OpenCV and convert BGR to RGB. Pixel values are initially unsigned 8-bit integers.
+\item Convert RGB to gray. Form the foreground indicator $M_{uv}=\mathbf{1}[\operatorname{gray}(x)_{uv}>7]$. Find the first/last row and column containing foreground. Crop their bounding rectangle. If the RGB foreground is empty, the bounding-crop implementation returns the original image.
+\item Convert the cropped RGB image to LAB. Apply contrast-limited adaptive histogram equalization (CLAHE) to the L channel only: clip limit 2.0 and an $8\times8$ tile grid. Keep the a/b channels, merge, and convert back to RGB.
+\item Resize to the model's square input: Paper/A 600, I 768, or B7-512 512 pixels. Historical cache/evaluation paths use linear interpolation; the compact B7 and ITUNE-member paths use \code{INTER_AREA}. There is no aspect-preserving letterbox.
+\item During training only, apply the augmentations below. Historical A/I first read their preprocessed PNG cache; their training random crop acts on that resized cached image. Their validation transform performs a deterministic resize and normalization.
+\item Scale each channel by 255, then normalize with ImageNet channel mean $(0.485,0.456,0.406)$ and standard deviation $(0.229,0.224,0.225)$:
+\begin{equation} z_{cuv}=\frac{x_{cuv}/255-\mu_c}{\sigma_c}.\end{equation}
+Convert to a floating tensor with channel dimension first. Memory layout can subsequently be channels-last; this does not change the logical channel order.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/preprocessing_example.pdf}
+\caption{One APTOS source-training photograph through the actual A600 preprocessing operations. Its identity was checked against both the original Paper/A training fold and screened FULLB train. No external-test photograph is used. Normalized channels are shown separately with a signed color map; the model receives the numerical tensor. The photographic panels are embedded raster images; labels and the other report charts are vector graphics.}
+\label{fig:preprocessing}
+\end{figure}
+
+\textbf{Original Paper crop differs slightly.} The original helper indexes every foreground-containing row and column with \code{np.ix_}; it can drop an entirely dark internal row or column. The A/I cache and historical locked external runner use the bounding rectangle. Their behavior is usually similar on a contiguous fundus field, but the two expressions are not identical. The preprocessing figure shows the bounding version, not a replacement for the original helper.
+
+\textbf{Compact B7/A/I paths.} The compact loader crops, optionally applies CLAHE, resizes with OpenCV AREA and normalizes explicitly in tensor arithmetic. The compact B7 forward pools as \code{x.float().mean((2,3))}. The historical Paper/I forward uses adaptive average pooling and the original Albumentations validation transform. Historical external forwards use NCHW; compact members use channels-last. Thus sharing inherited weights does not make two evaluated score streams identical.
+
+\textbf{DINOv2 member.} DINO518d4 uses RGB crop \emph{without CLAHE}, AREA resize to 518 pixels, the same ImageNet normalization, and all eight D4 views: four quarter-turn rotations, each with/without a horizontal reflection. It averages scalar view scores. There is no image-dependent view selection. It is the existing member of the locked ITUNE policy, not a newly selected model.
+\src{src/dr_ml2/preprocessing.py; src/dr_ml2/data/{cache,compact,augmentation}.py; src/dr_ml2/evaluate/infer.py; configs/infer_*.yaml}
+
+\subsection{Segmentation note}
+\textbf{The grading pipeline uses no lesion segmentation.} It does not predict lesion masks, count lesions or supply segmentation masks to the grading head. FGADR contributes image-level grades only. The thresholded field-of-view indicator is the only segmentation-like operation. It locates the non-black retinal field to remove surrounding border. It is a fixed image-processing mask, not a learned anatomical/lesion segmentation. The crop retains the bounding rectangle; it does not set every nonforeground pixel inside that rectangle to zero. Black corners can remain. No segmentation loss is optimized.
+
+\subsection{Augmentation, in execution order}
+Tables~\ref{tab:augpaper}--\ref{tab:augfullb} state explicit code arguments. Intervals denote sampled ranges. The A/I code takes the first three transforms from \code{data/augmentation.py}: random resized crop, horizontal flip and rotation. It does \emph{not} inherit Stage 2's vertical flip. Transform defaults not overridden by the code come from the installed Albumentations version; the exact original Paper environment is not recorded. The portable pin is Albumentations 2.0.8. Its random-resized-crop ratio default is $[0.75,4/3]$, interpolation is linear, and rotation uses constant-zero border filling. These are pinned-library defaults, not recovered historical job flags.
+
+\input{tables/augmentation_paper}
+
+\input{tables/augmentation_ai}
+
+\input{tables/augmentation_fullb}
+\FloatBarrier
+\src{src/dr_ml2/train/paper_stage2.py:get_train_transforms; src/dr_ml2/data/augmentation.py; src/dr_ml2/train/{multisource,progressive}.py:Retina; src/dr_ml2/data/compact.py:Images.__getitem__}
+
+\subsection{Sampling and what an epoch means}
+Stage 1 and Paper Stage 2 use shuffled training rows with no class-weighted sampler in those scripts. An epoch traverses the corresponding training split once. The historical batch/epoch counts are not recorded. Do not import the sampler from the unrelated general \code{train.py} script into their description.
+
+A/I draw with replacement. Each source receives one third of each epoch's draws. Within source $s$, a row of class $c$ has unnormalized weight $1/\sqrt{n_{sc}}$. After normalizing these weights within the source, the total draw mass of class $c$ is proportional to $\sqrt{n_{sc}}$. This is square-root rebalancing, not uniform sampling over the five grades. Draws are concatenated and shuffled. A uses \nval{totalAsamples} draws per epoch (\nval{totalAsamples_per_source} per source), \nval{totalAbatches} microbatches and \nval{totalAupdates} optimizer updates. I uses \nval{totalIsamples} draws (\nval{totalIsamples_per_source} per source), \nval{totalIbatches} microbatches and \nval{totalIupdates} updates. These are sampled occurrences, not counts of unique images seen per epoch.
+
+FULLB uses every eligible training image once in a random traversal. It adds weighted replacement draws to reach $2N$ occurrences, then shuffles the combined order. With \nval{totalFULLBtrain} training images this is \nval{totalFULLBoccurrences} occurrences per epoch. Extra-draw row weights are
+\begin{equation}
+w_{sc}=\frac{1}{S Z_s\sqrt{n_{sc}}},\qquad Z_s=\sum_c\sqrt{n_{sc}},\quad S=3.
+\end{equation}
+This balances the \emph{extra} source draws. The complete traversal retains the original source imbalance, so the entire epoch is not exactly one third per source. The stored manifest's older \code{sampler_weight} column is not the active compact sampler formula; \code{fullb.py} recomputes the weights above.
+
+FULLB records the sampled order and only advances the committed cursor after consuming a batch. Its augmentation key is the first eight SHA256 bytes of \code{seed/epoch/position}, interpreted little-endian. Prefetching does not commit training progress. This permits continuation at saved effective-batch boundaries. A/I restart from saved completed epochs; they do not certify identical worker augmentation streams across changed environments.
+\src{src/dr_ml2/train/multisource.py:draw; src/dr_ml2/train/progressive.py:draw; src/dr_ml2/train/fullb.py:run; src/dr_ml2/data/sampling.py:EpochSampler; src/dr_ml2/data/compact.py:Occurrences}
+
+\subsection{Architecture and objective}
+The B7 encoder is timm \code{tf_efficientnet_b7_ns}, the EfficientNet-B7 Noisy Student variant~\cite{tan2019efficientnet,xie2020noisy}. ``Noisy Student'' describes the inherited public pretraining; this project does not repeat that teacher/student procedure. The implementation calls \code{forward_features}, rather than the encoder's classification head. The final feature tensor has $C=\nval{implb7_features}$ channels. It passes through CBAM, global average pooling and a linear $C\to1$ regression head.
+
+CBAM applies channel attention followed by spatial attention~\cite{woo2018cbam}. For features $F$,
+\begin{align}
+a_c(F)&=\sigma\{W_2\operatorname{ReLU}[W_1\operatorname{AvgPool}(F)]+W_2\operatorname{ReLU}[W_1\operatorname{MaxPool}(F)]\},\\
+F'&=F\odot a_c(F),\\
+a_s(F')&=\sigma\{\operatorname{Conv}_{7\times7}([\operatorname{Mean}_c(F');\operatorname{Max}_c(F')])\},\\
+r(x)&=w^\top\operatorname{GAP}[F'\odot a_s(F')]+b.
+\end{align}
+The channel path shares its two bias-free $1\times1$ convolutions between average and maximum pooled branches. Reduction is 16. The spatial convolution has two input channels, one output channel, kernel 7 and padding 3, with no bias. CBAM is trained through the grading objective. The scalar head is not a five-way softmax.
+
+For residual $e=r(x)-y$, the mean Smooth L1 objective with default $\beta=1$ is
+\begin{equation}
+\ell(e)=\begin{cases}\tfrac12 e^2,&|e|<1,\\ |e|-\tfrac12,&\text{otherwise}.\end{cases}
+\end{equation}
+A/I use mean reduction and divide the microbatch loss by two for accumulation. FULLB uses sum reduction and divides by the actual effective-group size, including its last partial group. It clips the gradient norm to 1 before each AdamW step. A/I code has no corresponding clipping call. A/I use one AdamW parameter group, weight decay $10^{-5}$, with a cosine schedule stepped per optimizer update. FULLB uses separate backbone/head learning rates and excludes one-dimensional parameters and biases from weight decay. Its nonexcluded weight decay is $10^{-4}$. AdamW defaults are used where not overridden; FULLB explicitly records betas $(0.9,0.999)$.
+
+FULLB training freezes batch-normalization running statistics by setting BN modules to evaluation mode after \code{net.train()}. Parameters still train. It uses BF16 autocast with explicit FP32 hooks for sensitive residual/block inputs and the head, and FP32 mean pooling. EMA updates after each optimizer step with
+\begin{equation} d_t=\min(0.999,(1+t)/(10+t)),\qquad \bar\theta_t=d_t\bar\theta_{t-1}+(1-d_t)\theta_t.\end{equation}
+Floating parameters are averaged; buffers are copied. Both raw and EMA checkpoints are evaluated on source Vselect with fixed half-integer cutoffs. The lexicographic ranking is mean per-source QWK, then mean per-source referable AUC. Epoch 1 raw wins. No claim follows that the remaining completed epochs improved the selected model.
+\src{src/dr_ml2/models/{paper,compact,precision}.py; src/dr_ml2/train/{run,fullb}.py; src/dr_ml2/evaluate/metrics.py:ranking}
+
+\subsection{Ordinal decoding and cutoff fitting}
+For ordered cutoffs $t_1<t_2<t_3<t_4$, decoding is
+\begin{equation}\hat y(r)=\sum_{j=1}^{4}\mathbf{1}[r\geq t_j].\end{equation}
+Equality enters the higher grade. Scores are not clipped to $[0,4]$ before this rule. AUC uses continuous scores, not the rounded grades. Table~\ref{tab:cuts} gives the actual frozen vectors.
+
+\begin{itemize}
+\item \textbf{Paper/Stage 1 code:} minimize negative validation QWK by SciPy Nelder--Mead, initialized at $(0.5,1.5,2.5,3.5)$. The original conditional rounder does not explicitly sort its search vector. Its saved cutoffs are ordered. Paper Stage 2 fits on the three-view mean APTOS validation score.
+\item \textbf{A/I:} sort trial cutoffs, use \code{np.digitize}, start at the same half-integers, supply an initial simplex with coordinate increments 0.16, and allow 500 iterations. Fit on pooled validation scores; select the checkpoint by the arithmetic mean of the three source-specific QWKs. Pooled fitting and mean-source checkpoint ranking are distinct objectives.
+\item \textbf{FULLB singleton:} use an ordered coordinate QWK search on Vcal, not Nelder--Mead. Candidates include midpoints between unique scores, endpoints just outside observed scores, and half-integers. Search up to 100 sweeps; maintain strict order. Objective ties prefer the closest half-integer boundary, then the smaller candidate. D4 is used only if source mean QWK improves by at least 0.002; the selected B7 stream is single-view.
+\item \textbf{ITUNE NM:} use two starts: half-integers and the exact coordinate-search result. Sort trial cutoffs; penalize spacing $\leq10^{-8}$. Nelder--Mead uses at most 600 iterations, \code{xatol=1e-6} and \code{fatol=1e-9}. Compare both starts and final solutions; ties use squared distance to half-integers, then the cutoff tuple. The locked decoder averages 16 patient-bootstrap fitted vectors.
+\end{itemize}
+\src{src/dr_ml2/calibrate/{paper_rounder,itune}.py; src/dr_ml2/train/{multisource,progressive}.py:fit_thresholds; src/dr_ml2/evaluate/metrics.py:fit_cutoffs; src/dr_ml2/calibrate/b7.py}
+\input{tables/cutoffs}
+\FloatBarrier
+\subsection{ITUNE: exact source-only policy search}
+\label{sec:itune}
+\textbf{Member identity.} The core streams are A600single, I768single and B7512single as described above, plus DINO518d4. The latter uses timm \code{vit_base_patch14_dinov2.lvd142m}, a ViT-B/14 DINOv2 encoder with one-output regression head~\cite{oquab2023dinov2}. Its saved FULLB member was initialized from public DINOv2 weights, trained on the same screened source train for twenty epochs at 518 pixels, and selected at epoch 1 EMA. The recorded microbatch is 16, effective batch 32, AdamW backbone/head LR $10^{-4}/10^{-3}$, weight decay 0.05, ten-percent warmup and cosine to $10^{-6}$. It uses the compact RGB recipe, rather than the B7 CLAHE recipe. These details identify an existing member; this report performs no new DINOv2 selection or singleton architecture comparison.
+
+\textbf{Admission.} Four core streams are mandatory. A deterministic source pilot screens I768 with original/H/V averaging, I768 with D4, and I896 single-view against I768 single-view. Admit at most one extra stream if pilot mean-source QWK improves by at least 0.002 and the recorded wall-time gate passes. The time estimate is $1.5\times(\text{missing source rows}+\text{external rows})\times\text{seconds/image}+90$ minutes; external row counts and timing enter feasibility, not label-based optimization. I896single is admitted; the two extra TTA streams fail the source-gain gate. Pilot groups are excluded from subsequent Vselect ranking. No external QWK enters this gate.
+
+\textbf{Candidates.} Five admitted singletons plus three four-core score providers yield eight providers. The three ensemble providers are uniform mean, source-balanced nonnegative least squares (NNLS), and improvement-only greedy averaging. NNLS has no intercept and normalizes its nonnegative coefficients to sum one. Greedy trials use source-calibration cross-fits and require a 0.002 QWK improvement to add a member. Each provider is paired with five decoders:
+\begin{enumerate}
+\item pooled-source Nelder--Mead QWK cutoffs;
+\item mean-source-balanced Nelder--Mead QWK cutoffs;
+\item mean cutoffs over sixteen source-stratified patient bootstrap fits;
+\item mean cutoffs over three complementary patient-fold calibration fits;
+\item source-balanced isotonic expected grade, clipped to $[0,4]$, then half-integer decoding.
+\end{enumerate}
+This gives exactly forty candidates. Isotonic expected grade is a fitted monotone regression value. It is not a native class probability or a clinical risk estimate.
+
+\textbf{Patient grouping and nesting.} The group key is \code{source/original-patient}, falling back to image ID when no patient identifier is recorded. The implementation hashes \code{seed/group} with SHA256; the entire hexadecimal digest, interpreted as an integer modulo three, defines the fold. Seed 42 defines outer folds and seed 43 inner folds. This is the source/patient key, not the FULLB union-find group number used to partition Vselect/Vcal. The algorithm is:
+\begin{enumerate}
+\item For outer fold $k$, fit each candidate on Vcal groups outside $k$. Predict Vselect groups in $k$.
+\item To choose the outer-fold winner, use only Vselect groups outside $k$. For each inner fold $j$, fit using Vcal groups outside both outer $k$ and inner $j$, then predict the corresponding inner Vselect groups. Rank their concatenated predictions by mean-source QWK.
+\item Apply that inner-selected policy's already fitted outer prediction to Vselect fold $k$. Concatenate the three held-out selected predictions. Their mean-source QWK estimates the new \emph{selection procedure} over this screened family.
+\item Separately concatenate each named candidate's outer-held-out predictions. Rank all forty candidates to choose the final candidate. QWK ties within $10^{-8}$ prefer lower view-pixel cost, then lexical name. Refit that candidate's parameters on all Vcal and lock before external score access.
+\end{enumerate}
+The final-candidate OOF maximum is a selection criterion, not an unbiased performance estimate. The nested estimate still inherits historical checkpoint selection, source reuse and patient-linkage gaps. Calibration parameters and ensemble weights are learned only from Vcal; nonpilot Vselect ranks policies.
+
+\textbf{Final lock.} The selected policy is \code{mean::bootstrap_nm}. It computes
+\begin{equation}r_{\mathrm{ITUNE}}(x)=\tfrac14\big[r_{I768}(x)+r_{A600}(x)+r_{B7\text{-}512}(x)+r_{\mathrm{DINO518D4}}(x)\big].\end{equation}
+The DINO term is itself the mean of eight view scores. Member grades are not averaged. Individual member cutoffs do not enter the score mean. Sixteen seed-42 bootstrap replicates resample patient groups within each source from Vcal, fit pooled NM cutoffs to each replicate, then average corresponding sorted cutoffs. All \nval{totalFULLBcal} Vcal rows are available to the final fit; \nval{totalITUNEselect} nonpilot Vselect rows supply the selection criterion.
+
+The final cutoffs are $(\nval{cut0},\nval{cut1},\nval{cut2},\nval{cut3})$. The nested selection-procedure QWK is \nval{nested_selection_procedure}; the maximized final-candidate OOF criterion is \nval{final_candidate_oof}. The original project lock SHA256 is
+\begin{quote}\small\path{dc294a9a11f60e6263391dfb822bb0424c9b9c7c5e14a66f33427224f1404501}\end{quote}
+The portable lock rewrites path metadata, so its file hash differs. The original lock identity is retained in \code{results/itune_locked.json}; numerical weights and cutoffs are unchanged. No target-based re-selection or three-member substitution is performed.
+\src{src/dr_ml2/calibrate/{itune,selection}.py; src/dr_ml2/runtime.py:group_keys,fold; configs/{itune_locked,itune_streams}.json; results/report_implementation.json:itune_admission,training; original ITUNE/source.py (source hash recorded)}

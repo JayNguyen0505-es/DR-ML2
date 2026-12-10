@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Original Paper training transforms. Stage 1 uses the same list except that it omits vertical flip. Crop/CLAHE occur before these transforms.}
+\label{tab:augpaper}
+\begin{tabular}{p{3.3cm}p{9.2cm}r}
+\toprule
+Operation & Arguments / range & Probability \\
+\midrule
+Random resized crop & Output $600\times600$ for B7; area fraction $[0.8,1.0]$ & 1.0 \\
+Horizontal flip & Left/right reflection & 0.5 \\
+Vertical flip (Stage 2 only) & Up/down reflection & 0.5 \\
+Rotation & Angle $[-30,30]$ degrees & 0.5 \\
+Color jitter & Brightness, contrast, saturation magnitude 0.2; hue 0.1 & 0.5 \\
+Normalize, then tensor & ImageNet channel statistics & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

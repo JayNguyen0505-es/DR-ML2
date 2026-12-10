@@ -1,8 +1,18 @@
 # DR-ML2
 
-Machine Learning 2 course project: five-grade diabetic-retinopathy grading with EfficientNet-B7+CBAM and the completed source-only ITUNE ensemble/calibration analysis. This repository packages the existing research pipeline and locked results; it includes no data or weights.
+Machine Learning 2 course project: five-grade diabetic-retinopathy grading with EfficientNet-B7+CBAM and the completed source-only ITUNE ensemble/calibration analysis. This repository packages the existing research pipeline and locked results; it includes no raw datasets or weights. The course PDF includes one requested APTOS source-training preprocessing example.
 
 The B7 lineage is EyePACS Stage1 → multisource A/600px → progressive I/768px → FULLB B7/512px. Paper Stage2/APTOS branches from Stage1. The locked ITUNE ensemble has **four equal-weight members: I768single, A600single, B7512single and DINOv2/518px/D4**. It is not a B7-only ensemble. Its `mean::bootstrap_nm` policy and four cutoffs are preserved without re-selection.
+
+## Course report
+
+Read [the compiled report](report/main.pdf) or [the LaTeX source](report/main.tex). It explains the model lineage, exact transforms and sampling, source/external usage, locked ITUNE search, metrics, full main results with CIs, and implementation limitations. Numeric tables and vector charts are derived from `results/` with source-linked verification.
+
+```sh
+make -C report PYTHON=python3 all
+```
+
+The build needs NumPy/Matplotlib, pdfLaTeX, BibTeX and Poppler (`pdftotext`, `pdfimages`, `pdfinfo`). It performs no training or inference. See [report build instructions](report/README.md). The single photographic composite uses only an APTOS training image; no external-test image is included. Dataset terms continue to apply to that illustration.
 
 ## Completed external results
 
