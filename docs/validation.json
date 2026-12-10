@@ -43,8 +43,6 @@
       "ddr locked grade parity",
       "idrid locked score parity",
       "idrid locked grade parity",
-      "maples locked score parity",
-      "maples locked grade parity",
       "original crop (24, 32, 3)",
       "original CLAHE (24, 32, 3)",
       "original crop (64, 64, 3)",

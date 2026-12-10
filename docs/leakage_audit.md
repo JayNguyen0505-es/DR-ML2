@@ -8,7 +8,7 @@ The FIX2 scan covers41,381 training/selection and5,846 evaluation images across 
 
 For the current FULLB/ITUNE source artifacts, APTOS/EyePACS/FGADR are the only admitted datasets. Confirmed/ambiguous source identities and related EyePACS patients are removed; exact perceptual signatures and known patient keys join groups before select/cal splitting. This does not establish exhaustive transformed-duplicate detection or upstream pretraining independence. All target fitting is forbidden in packaged calibration routines.
 
-Messidor's1,534-eye audit excludes known MAPLES overlap and potential renamed copies. The1,744-eye companion is exposure-qualified. DDR and IDRiD have differing confirmed-only and confirmed+ambiguous restrictions; ITUNE uses3,562 and100, respectively. The older synthesis's3,759/103 denominators must not be used for restricted ITUNE comparisons.
+Messidor's1,534-eye audit excludes identified cross-dataset overlaps and potential renamed copies. The1,744-eye companion is exposure-qualified. DDR and IDRiD have differing confirmed-only and confirmed+ambiguous restrictions; ITUNE uses3,562 and100, respectively. The older synthesis's3,759/103 denominators must not be used for restricted ITUNE comparisons.
 
 Source-only selection after registration does not erase historical target review or inherited source-validation checkpoint selection. Nested ITUNE calibration only addresses the new policy search over its admitted candidate family. A separately initialized patient-disjoint training run and an untouched external site are still needed for stronger independence claims.
 

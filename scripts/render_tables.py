@@ -16,8 +16,6 @@ def render(root):
         "messidor/published/full/complete_exams",
         "ddr/published/common_restricted/images",
         "idrid/published/common_restricted/images",
-        "maples/published/full/images",
-        "maples/published_test/full/images",
     ]:
         d = it["panels"][p]
         v = d["ITUNE"]

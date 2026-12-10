@@ -40,9 +40,9 @@ The one final candidate is **mean::bootstrap_nm**. Its four weights are exactly0
 
 ## External evaluation and statistics
 
-All primary external forwards were FP32, batch1, no autocast, TF32 off. Cutoff equality enters the higher grade (`searchsorted(..., side='right')`). Messidor-2's Google Brain/Krause adjudicated ICDR labels differ from the unannotated ADCIS image release and from MAPLES Canadian diagnoses. Messidor/MAPLES never enter this package's fitting, selection or calibration routines.
+All primary external forwards were FP32, batch1, no autocast, TF32 off. Cutoff equality enters the higher grade (`searchsorted(..., side='right')`). Messidor-2's Google Brain/Krause adjudicated ICDR labels differ from the unannotated ADCIS image release. Messidor-2, DDR and IDRiD never enter this package's fitting, selection or calibration routines.
 
-The primary audited Messidor panel has1,534 images in843 release exams, including152 singleton eyes; complete bilateral exams number691. Exclusions from1,748 release eyes are4 ungradable,162 MAPLES IDs and48 potential renamed copies. The optional1,744-eye companion includes those210 overlap-related exclusions and is not independent replication. It has870 complete exams.
+The primary audited Messidor panel has1,534 images in843 release exams, including152 singleton eyes; complete bilateral exams number691. Exclusions from1,748 release eyes are4 ungradable images and210 images removed by a project-wide overlap/duplicate audit (162 identified overlaps with another evaluation set and48 potential renamed copies). The optional1,744-eye companion includes those210 overlap-related exclusions and is not independent replication. It has870 complete exams.
 
 Exam grade and score are the maximum over the two eyes. Monotone decoding makes decoding max score agree with max ordinal prediction. Only complete left/right pairs enter the exam panel. Image-level uncertainty resamples entire release-exam clusters, preserving paired eyes; repeated visits of a person cannot be linked. Other releases fall back to image IDs when patient identifiers are unavailable.
 
@@ -52,7 +52,7 @@ Historical EXT/U McNemar accuracy tests and their Holm families are copied separ
 
 Operating points are historical EXT empirical ROC sensitivities at≥90/95% specificity and specificities at≥90/95% sensitivity. They are optimized again per exam bootstrap draw. These target-located cutoffs are descriptive endpoints, never frozen deployment thresholds or ITUNE re-selection. Frozen referable calls use grade≥2; anyDR uses grade≥1.
 
-DDR/IDRiD primary ITUNE panels use conservative common restrictions:3,562/100 images. Historical EXT full panels have3,759/103. FIX2 confirmed-only DDR has3,631; confirmed+ambiguous has3,562. Never mix denominators, model pipelines or uncertainty families. MAPLES published labels have198 pooled/60 nested official-test cases, with197 in the common-restricted pooled sensitivity. The optional pre-existing mask-proxy tables are sensitivity references only; no mask processing is packaged.
+DDR/IDRiD primary ITUNE panels use conservative common restrictions:3,562/100 images. Historical EXT full panels have3,759/103. FIX2 confirmed-only DDR has3,631; confirmed+ambiguous has3,562. Never mix denominators, model pipelines or uncertainty families. The optional pre-existing mask-proxy tables are sensitivity references only; no mask processing is packaged.
 
 ## Code provenance and portability
 

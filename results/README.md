@@ -11,6 +11,8 @@ Numeric cells are copied from completed artifacts; no new external inference or 
 
 `configs/itune_locked.json` stores the policy; `configs/b7_members_locked.json` stores the individual FULLB calibration parameters. No new DINOv2 singleton external table or other architecture comparison is published here.
 
-Messidor audited1,534 images/691 complete exams is primary. ITUNE restricted DDR/IDRiD uses3,562/100, not3,759/103. MAPLES published pooled198/test60 (test nested within pooled) is a reference-shift sensitivity; common-restricted pooled197 is separate. Historical mask-proxy and the1,744-eye companion are optional sensitivity tables, not independent validation or additional model selection. Undefined metrics are null; finite bootstrap counts remain visible.
+Messidor audited1,534 images/691 complete exams is primary. ITUNE restricted DDR/IDRiD uses3,562/100, not3,759/103. The1,744-eye Messidor companion is an optional sensitivity table, not independent validation or additional model selection. Undefined metrics are null; finite bootstrap counts remain visible.
 
 Run `python scripts/check_results.py` to verify aggregate confusion totals, accuracy, QWK and CSV/JSON consistency. It requires no datasets or weights. Published p-values, CIs and test-family metadata are archived facts; a fresh evaluator invocation defines its own explicitly stated family.
+
+Holm-adjusted p-values are reproduced exactly from the original locked analysis, whose correction family also contained additional panels that are outside the scope of this repository; they are therefore conservative for the panels reported here.
