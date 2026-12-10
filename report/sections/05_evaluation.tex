@@ -36,7 +36,7 @@ The locked ITUNE analysis uses 2,000 seed-42 paired bootstrap draws. It samples 
 QWK tests use 2,000 whole-cluster random swaps of model predictions. All images in the same exam swap together. With observed difference $\Delta$, the two-sided Monte Carlo p-value is
 \begin{equation}p=\frac{1+\#\{b:|\Delta^{(b)}|\geq|\Delta|\}}{2001}.
 \end{equation}
-The code includes a $10^{-12}$ comparison tolerance. Holm adjustment covers the original 36 unique ITUNE-versus-baseline comparisons. Duplicate full/restricted panels that have identical content are aliases, not additional tests. For sorted raw p-values, Holm reports the cumulative maximum of $(m-j+1)p_{(j)}$, capped at one, then restores the original order. A pointwise CI above zero does not imply significance after this family correction.
+The code includes a $10^{-12}$ comparison tolerance. Holm adjustment covers the original 36 unique ITUNE-versus-baseline comparisons. Duplicate full/restricted panels that have identical content are aliases, not additional tests. For sorted raw p-values, Holm reports the cumulative maximum of $(m-j+1)p_{(j)}$, capped at one, then restores the original order. The scoped artifact retains eighteen comparisons with their original adjusted p-values; omitted panels are outside this report. We do not recompute a smaller correction family. A pointwise CI above zero does not imply significance after this family correction.
 
 A's Messidor rows retain the EXT exam-cluster intervals. Its restricted DDR/IDRiD rows retain FIX2 intervals. Their point estimates use the same audited cohort and historical A pipeline, but their bootstrap random draws are not ITUNE's shared draws. They are labeled as such. We do not derive an ITUNE--A paired p-value from these marginal summaries.
 

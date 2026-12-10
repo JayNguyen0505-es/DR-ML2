@@ -344,39 +344,6 @@ def main():
             in compacttex,
             "Compact printed row " + label,
         )
-    maplestex = (HERE / "tables/maples.tex").read_text()
-    for panel, label, n in [
-        ("maples/published/full/images", "Pooled 198", 198),
-        ("maples/published_test/full/images", "Nested test 60", 60),
-    ]:
-        for name in ["Paper", "A", "I", "B7-512", "ITUNE"]:
-            if name == "A":
-                ep = next(
-                    k
-                    for k, v in ext["panels"].items()
-                    if v["n"] == n and "published" in k and "mask" not in k.lower()
-                )
-                r = ext["panels"][ep]["models"]["A"]["metrics"]
-                acc = r["Accuracy"]["point"]
-                q = r["QWK"]["point"]
-                lo, hi = r["QWK"]["ci"]
-            else:
-                r = locked["panels"][panel]["B7" if name == "B7-512" else name]
-                acc = r["accuracy"]
-                q = r["qwk"]
-                lo, hi = r["intervals"]["QWK"]
-            printed = display(q, "f4") + " [" + display(lo, "f4") + ", " + display(hi, "f4") + "]"
-            check(
-                " & ".join([label, name, display(acc, "p1"), printed]) + r" \\" in maplestex,
-                "MAPLES printed row " + label + name,
-            )
-        raw = locked["panels"][panel]["ITUNE"]
-        grades = np.array(raw["confusion"]).sum(1)
-        ilabel = "MAPLES pooled (optional)" if n == 198 else "MAPLES official test (nested)"
-        check(
-            " & ".join([ilabel, *map(str, grades), str(n)]) + r" \\" in inventory,
-            "MAPLES inventory " + label,
-        )
     for kind, table in impl["augmentation_tables"].items():
         output = (HERE / ("tables/augmentation_" + kind + ".tex")).read_text()
         for row in table["rows"]:
@@ -413,7 +380,10 @@ def main():
         check(digest(REPO / c["path"]) == c["sha256"], "Code trace hash " + name)
     a = impl["audit_facts"]
     check(
-        a["messidor_release"] - a["ungradable"] - a["maples_ids"] - a["potential_renamed_copies"]
+        a["messidor_release"]
+        - a["ungradable"]
+        - a["identified_cross_dataset_overlaps"]
+        - a["potential_renamed_copies"]
         == a["retained_images"],
         "Messidor exclusion partition",
     )
@@ -426,14 +396,33 @@ def main():
         a["ddr_official_rows"] - a["ddr_ungradable"] == a["ddr_historical_gradable"],
         "DDR ungradable exclusion",
     )
-    # ITUNE's 36-test family is immutable even though fewer comparisons are printed.
+    # Scoped rows retain the archived 36-test adjustment. Omitted raw tests
+    # cannot be reconstructed from this package, so do not refit that family.
     paired = csvrows("results/itune_paired.csv")
-    check(len(paired) == locked["holm_family_size"] == 36, "Paired family size")
+    archived = {(r["panel"], r["baseline"]): r for r in locked["paired"]}
+    check(locked["holm_family_size"] == 36, "Original paired family size")
+    check(len(paired) == len(archived) == 18, "Scoped paired comparison count")
+    check(
+        {(r["panel"], r["baseline"]) for r in paired} == set(archived),
+        "Paired CSV and archived JSON membership",
+    )
     ordered = sorted(paired, key=lambda r: float(r["permutation_p"]))
     running = 0
     for i, r in enumerate(ordered):
-        running = max(running, min(1.0, (len(ordered) - i) * float(r["permutation_p"])))
-        close(running, float(r["holm_p"]), "Independent Holm " + r["panel"] + r["baseline"])
+        saved_test = archived[(r["panel"], r["baseline"])]
+        for field in ["permutation_p", "holm_p", "delta_qwk"]:
+            close(float(r[field]), saved_test[field], "Archived paired " + field, tol=0)
+        for field, bound in [("delta_qwk_lo", 0), ("delta_qwk_hi", 1)]:
+            close(
+                float(r[field]),
+                saved_test["delta_qwk_ci"][bound],
+                "Archived paired " + field,
+                tol=0,
+            )
+        raw_p, adjusted_p = float(r["permutation_p"]), float(r["holm_p"])
+        running = max(running, min(1.0, (len(ordered) - i) * raw_p))
+        check(0 <= raw_p <= adjusted_p <= 1, "Paired probability bounds")
+        check(adjusted_p + 1e-14 >= running, "Archived Holm covers scoped-family lower bound")
         key = r["panel"]
         raw = locked["panels"][key]
         close(

@@ -873,7 +873,7 @@
   "audit_facts": {
     "messidor_release": 1748,
     "ungradable": 4,
-    "maples_ids": 162,
+    "identified_cross_dataset_overlaps": 162,
     "potential_renamed_copies": 48,
     "retained_images": 1534,
     "retained_exams": 843,

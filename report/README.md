@@ -15,7 +15,7 @@ The build uses NumPy, Matplotlib, pdfLaTeX, BibTeX and Poppler (`pdfinfo`, `pdft
 - `tables/main_values.csv`: full-precision main table, including all CIs.
 - `tables/cell_provenance.json`: individual numeric source locators and display formats.
 - `tables/build_manifest.json`: aggregate-input and output fingerprints.
-- `verify_numbers.py`, `verification.json`: independent numerical/display verification and its result. CIs are checked against archived artifacts; the report build does not rerun a private-score bootstrap.
+- `verify_numbers.py`, `verification.json`: independent numerical/display verification and its result. CIs and retained adjusted p-values are checked against archived artifacts; the report build does not rerun a private-score bootstrap or reconstruct the original correction from omitted tests.
 - `make_example.py`, `figures/preprocessing_example.pdf`: one explicitly requested APTOS source-training illustration. It contains a photographic composite; the remaining plots/diagram contain vector graphics only. No external-test image is used. The image remains subject to its dataset terms.
 
 To rebuild the photographic figure, obtain authorized source manifests and run:

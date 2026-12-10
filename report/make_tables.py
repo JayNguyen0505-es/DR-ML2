@@ -469,15 +469,6 @@ def main():
         cm = np.array(r["confusion"])
         counts = cm.sum(1).tolist()
         inventory.append(" & ".join([label, *map(str, counts), cell(r["nref"], "int")]) + r" \\")
-    for panel, label in [
-        ("maples/published/full/images", "MAPLES pooled (optional)"),
-        ("maples/published_test/full/images", "MAPLES official test (nested)"),
-    ]:
-        raw = data["panels"][panel]["ITUNE"]
-        inventory.append(
-            " & ".join([label, *map(str, np.array(raw["confusion"]).sum(1)), str(raw["n"])])
-            + r" \\"
-        )
     tabular(
         "tables/data_inventory.tex",
         "Dataset inventory and exact reference-grade counts for the reported cohorts.",
@@ -734,49 +725,6 @@ def main():
         "Compact member diagnostics on audited Messidor images. AREA resize, FP32 mean pooling and Vcal-refitted cutoffs differ from historical A/I.",
         "tab:compact",
         ["Pipeline", "Accuracy (\\%)", "QWK [95\\% CI]", "Mild recall (\\%)"],
-        body,
-        size="small",
-    )
-    # Optional published-label MAPLES only; no lesion-derived reference is introduced.
-    body = []
-    for panel, lab, extlab in [
-        ("maples/published/full/images", "Pooled 198", "MAPLES-198, published"),
-        ("maples/published_test/full/images", "Nested test 60", "MAPLES official test, published"),
-    ]:
-        for model in MODELS:
-            if model == "A":
-                # Find actual historical label rather than assume a presentation alias.
-                ep = next(
-                    k
-                    for k, v in ext["panels"].items()
-                    if v["n"] == (60 if "published_test" in panel else 198)
-                    and "published" in k
-                    and "mask" not in k.lower()
-                )
-                base = ["panels", ep, "models", "A"]
-                raw = ext["panels"][ep]["models"]["A"]
-                ar = jref(
-                    "results/ext_primary_historical.json", *base, "metrics", "Accuracy", "point"
-                )
-                qr = jref("results/ext_primary_historical.json", *base, "metrics", "QWK", "point")
-                lr = [
-                    jref("results/ext_primary_historical.json", *base, "metrics", "QWK", "ci", k)
-                    for k in (0, 1)
-                ]
-            else:
-                m = "B7" if model == "B7-512" else model
-                base = ["panels", panel, m]
-                ar = jref("results/itune_locked.json", *base, "accuracy")
-                qr = jref("results/itune_locked.json", *base, "qwk")
-                lr = [
-                    jref("results/itune_locked.json", *base, "intervals", "QWK", k) for k in (0, 1)
-                ]
-            body.append(" & ".join([lab, model, cell(ar, "p1"), interval(qr, *lr)]) + r" \\")
-    tabular(
-        "tables/maples.tex",
-        "Optional MAPLES published-grade sensitivity. Official test is a subset of pooled images, and Canadian grades differ from ICDR.",
-        "tab:maples",
-        ["Panel", "Model", "Accuracy (\\%)", "QWK [95\\% CI]"],
         body,
         size="small",
     )

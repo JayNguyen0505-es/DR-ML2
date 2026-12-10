@@ -52,7 +52,7 @@ Historical EXT/U McNemar accuracy tests and their Holm families are copied separ
 
 Operating points are historical EXT empirical ROC sensitivities at≥90/95% specificity and specificities at≥90/95% sensitivity. They are optimized again per exam bootstrap draw. These target-located cutoffs are descriptive endpoints, never frozen deployment thresholds or ITUNE re-selection. Frozen referable calls use grade≥2; anyDR uses grade≥1.
 
-DDR/IDRiD primary ITUNE panels use conservative common restrictions:3,562/100 images. Historical EXT full panels have3,759/103. FIX2 confirmed-only DDR has3,631; confirmed+ambiguous has3,562. Never mix denominators, model pipelines or uncertainty families. The optional pre-existing mask-proxy tables are sensitivity references only; no mask processing is packaged.
+DDR/IDRiD primary ITUNE panels use conservative common restrictions:3,562/100 images. Historical EXT full panels have3,759/103. FIX2 confirmed-only DDR has3,631; confirmed+ambiguous has3,562. Never mix denominators, model pipelines or uncertainty families.
 
 ## Code provenance and portability
 

@@ -21,7 +21,20 @@ def check(root):
                 assert np.isclose(qwk(y, p), metric["qwk"], atol=1e-14)
                 checks += 3
     locked = json.loads((root / "itune_locked.json").read_text())
-    assert len(locked["paired"]) == locked["holm_family_size"] == 36
+    # Keep the archived full-family correction after filtering the result scope.
+    assert locked["holm_family_size"] == 36 and len(locked["paired"]) == 18
+    archived = {(r["panel"], r["baseline"]): r for r in locked["paired"]}
+    paired = pd.read_csv(root / "itune_paired.csv", float_precision="round_trip")
+    assert len(archived) == len(paired)
+    assert set(zip(paired.panel, paired.baseline)) == set(archived)
+    for row in paired.itertuples():
+        original = archived[(row.panel, row.baseline)]
+        assert row.panel in locked["panels"] and row.baseline in locked["panels"][row.panel]
+        for field in ("permutation_p", "holm_p", "delta_qwk"):
+            assert getattr(row, field) == original[field]
+        assert [row.delta_qwk_lo, row.delta_qwk_hi] == original["delta_qwk_ci"]
+        assert 0 <= row.permutation_p <= row.holm_p <= 1
+        checks += 7
     csv = pd.read_csv(root / "itune_metrics.csv")
     for row in csv.itertuples():
         original = locked["panels"][row.panel][row.model]

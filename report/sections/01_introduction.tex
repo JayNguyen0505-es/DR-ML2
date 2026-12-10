@@ -4,7 +4,7 @@ The input is one color fundus photograph. The output is an ordinal diabetic-reti
 
 The implementation regresses a scalar severity score and converts it to a grade with four cutoffs. This makes two components explicit: the network ranks images, and the decoder places grade boundaries. A model can rank images well yet use a poor transferred boundary. Accuracy, QWK, AUC and referable sensitivity therefore answer different questions.
 
-Training and evaluation images come from different releases. Camera properties, image size, acquisition quality, class proportions and grading conventions can change. This is domain shift. EyePACS, APTOS and FGADR supply source images. Audited Messidor-2, DDR test and IDRiD test supply the main external evaluation panels. MAPLES appears only as an optional published-label sensitivity appendix. Its grading convention differs from ICDR.
+Training and evaluation images come from different releases. Camera properties, image size, acquisition quality, class proportions and grading conventions can change. This is domain shift. EyePACS, APTOS and FGADR supply source images. Audited Messidor-2, DDR test and IDRiD test supply the main external evaluation panels.
 
 The report asks four implementation questions:
 \begin{enumerate}

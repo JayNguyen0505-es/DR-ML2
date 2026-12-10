@@ -1,7 +1,7 @@
 {
   "parity_checks.json": {
     "cpu_only": true,
-    "checks": 47,
+    "checks": 45,
     "passed": [
       "messidor locked score parity",
       "messidor locked grade parity",
@@ -79,10 +79,22 @@
   "cpu_suite": {
     "tests_passed": 17,
     "synthetic_smoke": true,
-    "aggregate_result_checks": 482,
+    "aggregate_result_checks": 376,
     "ruff": "pass",
     "black": "69 files unchanged",
     "external_network_forwards": 0,
     "training_on_real_data": false
+  },
+  "scope_reconciliation": {
+    "base_commit": "83daf8145d9ed57ed0d4e526b2e8c6a240ef7c99",
+    "cpu_tests_passed": 17,
+    "aggregate_result_checks": 376,
+    "report_checks": 4020,
+    "report_mismatches": 0,
+    "report_numeric_cells": 1031,
+    "report_main_rows": 20,
+    "retained_paired_comparisons": 18,
+    "original_holm_family_size": 36,
+    "parity_note": "45 retained historical parity records; private-artifact parity was not rerun during scope reconciliation."
   }
 }
