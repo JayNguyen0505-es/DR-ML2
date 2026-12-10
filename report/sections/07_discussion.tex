@@ -13,7 +13,7 @@
 
 \subsection{Limitations}
 \begin{itemize}
-\item \textbf{One training seed.} The completed grader fits use seed 42. Epochs, EMA states, bootstrap draws and different members are not independent training repetitions. Training variance is not estimated; it is not zero.
+\item \textbf{One training seed.} The completed A/I/FULLB fits each use one recorded training seed (42). The original Stage 1/Paper training RNG state is not recorded. Epochs, EMA states, bootstrap draws and different members are not independent training repetitions. Training variance is not estimated; it is not zero.
 \item \textbf{Historical target exposure.} Earlier target outcomes were known before later registered source-only searches. Current dataflow restrictions do not establish pristine prospective validation.
 \item \textbf{Inherited initialization.} B7-512 loads I, which loads A, which loads Stage 1. Source exclusions cannot erase ancestor weights or source-validation reuse. Exact Stage 1 membership and upstream public pretraining identities are not recorded completely.
 \item \textbf{Incomplete historical configuration.} Paper epoch count, batch, chosen epoch and full command are not recorded. Code defaults and README examples are specifications, not recovered logs. The source-cache OpenCV audit also leaves historical replay gaps.

@@ -847,6 +847,14 @@
     "exam_aggregation": {
       "path": "src/dr_ml2/evaluate/exams.py",
       "sha256": "413b0f4f882c8d6abb73ed3b099c03b9abb174436d5fcf4df6e7ba8a56316b7c"
+    },
+    "precision_safeguards": {
+      "path": "src/dr_ml2/models/precision.py",
+      "sha256": "1ebb2b74e371d77ec67c22c76262ae8a765f6c9ee9b55e71be60b645c5df6cee"
+    },
+    "patient_fold_keys": {
+      "path": "src/dr_ml2/runtime.py",
+      "sha256": "d514d6c10c0636050a7460ffeef198734e8332634d47f339015dc63a41be79e7"
     }
   },
   "original_code_trace": {

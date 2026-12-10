@@ -80,7 +80,7 @@ Floating parameters are averaged; buffers are copied. Both raw and EMA checkpoin
 \subsection{Ordinal decoding and cutoff fitting}
 For ordered cutoffs $t_1<t_2<t_3<t_4$, decoding is
 \begin{equation}\hat y(r)=\sum_{j=1}^{4}\mathbf{1}[r\geq t_j].\end{equation}
-Equality enters the higher grade. Scores are not clipped to $[0,4]$ before this rule. AUC uses continuous scores, not the rounded grades. Table~\ref{tab:cuts} gives the actual frozen vectors.
+Equality enters the higher grade. Scores are not clipped to $[0,4]$ before this rule. AUC uses continuous scores, not the rounded grades. Table~\ref{tab:cuts} displays the frozen vectors rounded to four decimals. Full-precision executable values remain in the locked configs and results.
 
 \begin{itemize}
 \item \textbf{Paper/Stage 1 code:} minimize negative validation QWK by SciPy Nelder--Mead, initialized at $(0.5,1.5,2.5,3.5)$. The original conditional rounder does not explicitly sort its search vector. Its saved cutoffs are ordered. Paper Stage 2 fits on the three-view mean APTOS validation score.
