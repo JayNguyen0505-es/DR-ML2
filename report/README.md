@@ -8,7 +8,7 @@ From the repository root:
 make -C report PYTHON=python3 all
 ```
 
-The build uses NumPy, Matplotlib, pdfLaTeX, BibTeX and Poppler (`pdfinfo`, `pdftotext`, `pdfimages`). The existing research Python environment already contains the Python dependencies. No model, GPU, checkpoint, download or licensed dataset is needed for this build. TeX and Matplotlib caches stay under ignored `artifacts/report/`.
+The build uses NumPy, Matplotlib, pdfLaTeX, BibTeX and Poppler (`pdfinfo`, `pdftotext`, `pdfimages`). The existing research Python environment already contains the Python dependencies. No model, GPU, checkpoint, download or licensed dataset is needed for this build. TeX and Matplotlib caches stay under ignored `artifacts/report/`. CSV outputs use LF endings; the PDF uses a fixed report-date epoch and omits a path-dependent trailer ID for stable clean-checkout rebuilds.
 
 - `main.tex`, `sections/`, `refs.bib`: report source and references.
 - `make_tables.py`: tables, prose numeric macros, and vector PDF charts from `../results/` only.

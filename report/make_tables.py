@@ -875,7 +875,7 @@ def main():
             *METRICS.keys(),
             *[f"{k}_{b}" for k in METRICS for b in ["lo", "hi"]],
         ]
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         for r in allrows:
             out = {k: r[k] for k in ["panel", "model", "n", *METRICS]}
